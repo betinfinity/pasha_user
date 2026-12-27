@@ -1,0 +1,28 @@
+.modal {
+  width: min(100% - 2rem, 27rem);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-panel);
+  background: var(--surface);
+  color: var(--ink);
+  overflow: hidden auto;
+}
+.modal::backdrop {
+  background: rgb(6 28 23 / 0.7);
+}
+.modal-body {
+  display: grid;
+  gap: var(--s4);
+  padding: var(--s5);
+}
+.modal .game-art {
+  margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0;
+  width: calc(100% + var(--s5) * 2);
+  max-width: none;
+  order: -1;
+}
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+}

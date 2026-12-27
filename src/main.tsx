@@ -1,3 +1,5 @@
+// First, so that component styles come after Tailwind's reset
+import '@/styles/globals.css';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { Provider } from 'react-redux';
@@ -9,7 +11,6 @@ import { ThemeProvider } from '@/theme/ThemeProvider';
 import { ErrorBoundary } from '@/components/common/ErrorBoundary';
 import { Toaster } from '@/components/common/Toaster';
 import '@/utils/i18n';
-import '@/styles/globals.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
@@ -23,5 +24,5 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
         </BrowserRouter>
       </Provider>
     </ErrorBoundary>
-  </React.StrictMode>,
+  </React.StrictMode>
 );

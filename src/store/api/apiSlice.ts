@@ -1,17 +1,17 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type { RootState } from '@/store';
-import { clearAuth, setTokens } from '@/store/slices/authSlice';
+import { clearAuth, setTokens } from '@/features/auth/store/authSlice';
 import { ApiResponse, AuthTokens } from '@/types';
 
 const baseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_BASE_URL || '/api',
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.accessToken;
-    
+
     if (token) {
       headers.set('authorization', `Bearer ${token}`);
     }
-    
+
     headers.set('content-type', 'application/json');
     return headers;
   },
@@ -23,7 +23,7 @@ const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
   if (result.error && result.error.status === 401) {
     // Try to get a new token
     const refreshToken = (api.getState() as RootState).auth.refreshToken;
-    
+
     if (refreshToken) {
       const refreshResult = await baseQuery(
         {
@@ -37,10 +37,10 @@ const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
 
       if (refreshResult.data) {
         const tokens = (refreshResult.data as ApiResponse<AuthTokens>).data;
-        
+
         // Store the new tokens
         api.dispatch(setTokens(tokens));
-        
+
         // Retry the original query with new token
         result = await baseQuery(args, api, extraOptions);
       } else {
@@ -59,7 +59,7 @@ const baseQueryWithReauth = async (args: any, api: any, extraOptions: any) => {
 export const apiSlice = createApi({
   reducerPath: 'api',
   baseQuery: baseQueryWithReauth,
-  tagTypes: ['User', 'Auth', 'FeatureFlags'],
+  tagTypes: ['User', 'Auth'],
   endpoints: () => ({}),
 });
 

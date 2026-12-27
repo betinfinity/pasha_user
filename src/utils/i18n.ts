@@ -1,41 +1,25 @@
 import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
-import Backend from 'i18next-http-backend';
+import { initReactI18next } from 'react-i18next';
 
-import enTranslations from '@/locales/en.json';
-import esTranslations from '@/locales/es.json';
+import siteBn from '@/locales/site/bn.json';
+import siteEn from '@/locales/site/en.json';
+import siteHi from '@/locales/site/hi.json';
 
-const resources = {
-  en: {
-    translation: enTranslations,
-  },
-  es: {
-    translation: esTranslations,
-  },
-};
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = i18n.resolvedLanguage ?? lng;
+});
 
 i18n
-  .use(Backend)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources,
+    resources: { en: { site: siteEn }, hi: { site: siteHi }, bn: { site: siteBn } },
+    defaultNS: 'site',
     fallbackLng: 'en',
     debug: import.meta.env.DEV,
-
-    interpolation: {
-      escapeValue: false,
-    },
-
-    detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
-      caches: ['localStorage'],
-    },
-
-    backend: {
-      loadPath: '/locales/{{lng}}.json',
-    },
+    interpolation: { escapeValue: false }, // React already escapes
+    detection: { order: ['localStorage', 'navigator', 'htmlTag'], caches: ['localStorage'] },
   });
 
 export default i18n;

@@ -1,0 +1,14 @@
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: inherit;
+}
+.theme-toggle:hover {
+  background: rgb(255 255 255 / 0.14);
+}

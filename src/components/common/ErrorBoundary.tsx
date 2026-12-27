@@ -2,7 +2,14 @@ import React, { Component, ErrorInfo, ReactNode } from 'react';
 import { AlertTriangle, RefreshCw, Home } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 interface Props {
   children: ReactNode;
@@ -93,7 +100,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 An unexpected error occurred. We apologize for the inconvenience.
               </CardDescription>
             </CardHeader>
-            
+
             <CardContent>
               {import.meta.env.DEV && this.state.error && (
                 <details className="mt-4 rounded-md bg-muted p-4">
@@ -124,26 +131,18 @@ export class ErrorBoundary extends Component<Props, State> {
                 </details>
               )}
             </CardContent>
-            
+
             <CardFooter className="flex flex-col gap-2">
               <Button onClick={this.handleRetry} className="w-full">
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Try Again
               </Button>
               <div className="flex gap-2 w-full">
-                <Button
-                  variant="outline"
-                  onClick={this.handleGoHome}
-                  className="flex-1"
-                >
+                <Button variant="outline" onClick={this.handleGoHome} className="flex-1">
                   <Home className="mr-2 h-4 w-4" />
                   Go Home
                 </Button>
-                <Button
-                  variant="outline"
-                  onClick={this.handleReload}
-                  className="flex-1"
-                >
+                <Button variant="outline" onClick={this.handleReload} className="flex-1">
                   <RefreshCw className="mr-2 h-4 w-4" />
                   Reload Page
                 </Button>

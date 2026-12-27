@@ -1,0 +1,163 @@
+{
+  "skip": "Skip to content",
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "matches": "Matches",
+    "games": "Games",
+    "login": "Log in",
+    "register": "Register",
+    "logout": "Log out",
+    "hello": "Hi, {{name}}",
+    "language": "Language",
+    "toDark": "Use dark theme",
+    "toLight": "Use light theme"
+  },
+  "board": {
+    "title": "Call the next ball",
+    "intro": "Pick what happens. A right call wins {{coins}} free coins, a wrong one costs nothing.",
+    "demo": "Practice match",
+    "runs": "Runs",
+    "wickets": "Wickets",
+    "overs": "Overs",
+    "target": "Target",
+    "thisOver": "This over",
+    "coins": "Your coins",
+    "dot": "Dot ball",
+    "wicketShort": "W",
+    "pick1": "1 run",
+    "pick2": "2 runs",
+    "pick4": "Four",
+    "pick6": "Six",
+    "pickW": "Wicket",
+    "ready": "The bowler is ready.",
+    "bowling": "Bowling…",
+    "right": "{{result}}. Right call, {{coins}} coins added.",
+    "wrong": "{{result}}. Not this time, try the next one.",
+    "won": "{{team}} win the match.",
+    "tied": "Match tied.",
+    "restart": "Start a new chase"
+  },
+  "banner": {
+    "label": "Featured",
+    "prev": "Previous banner",
+    "next": "Next banner",
+    "goTo": "Show banner {{n}}",
+    "superOver": {
+      "title": "Six balls to win it",
+      "text": "Chase the target in Super Over.",
+      "cta": "See the games"
+    },
+    "fixtures": {
+      "title": "Four matches this week",
+      "text": "Follow the score ball by ball, from the toss to the last over.",
+      "cta": "See the matches"
+    },
+    "join": {
+      "title": "Start with 100 free coins",
+      "text": "Coins are for play only. They have no cash value.",
+      "cta": "Register"
+    }
+  },
+  "matches": {
+    "title": "Matches",
+    "live": "Live",
+    "upcoming": "Upcoming",
+    "finished": "Finished",
+    "yetToBat": "Yet to bat",
+    "overs": "{{overs}} overs",
+    "needs": "{{team}} need {{runs}} runs",
+    "firstInnings": "First innings",
+    "startsToday": "Today, {{time}}",
+    "startsTomorrow": "Tomorrow, {{time}}",
+    "wonByRuns": "{{team}} won by {{n}} runs"
+  },
+  "teams": {
+    "kites": "Harbour Kites",
+    "stags": "Hill Stags",
+    "herons": "Delta Herons",
+    "foxes": "Desert Foxes",
+    "comets": "Coast Comets",
+    "rangers": "River Rangers"
+  },
+  "games": {
+    "title": "Games",
+    "search": "Search games",
+    "all": "All",
+    "batting": "Batting",
+    "fielding": "Bowling and fielding",
+    "quiz": "Quiz and strategy",
+    "none": "No games match “{{query}}”. Check the spelling or show all games.",
+    "showAll": "Show all games",
+    "loginToPlay": "Log in to play",
+    "soon": "This game isn't ready to play yet.",
+    "close": "Close",
+    "superOver": {
+      "name": "Super Over",
+      "text": "Chase the target in six balls."
+    },
+    "wagonWheel": {
+      "name": "Wagon Wheel",
+      "text": "Find the gaps all round the ground."
+    },
+    "middleIt": {
+      "name": "Middle It",
+      "text": "Time the swing to meet the ball."
+    },
+    "topOfOff": {
+      "name": "Top of Off",
+      "text": "Hit the stumps with the right line and length."
+    },
+    "highCatch": {
+      "name": "High Catch",
+      "text": "Get under the ball before it lands."
+    },
+    "fieldSetter": {
+      "name": "Field Setter",
+      "text": "Place your fielders to stop the runs."
+    },
+    "scorebook": {
+      "name": "Scorebook",
+      "text": "Fill in the missing numbers on the card."
+    },
+    "theToss": {
+      "name": "The Toss",
+      "text": "Read the pitch, then bat or bowl."
+    }
+  },
+  "auth": {
+    "loginTitle": "Log in",
+    "registerTitle": "Register",
+    "registerIntro": "You start with 100 free coins. No payment details needed.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "show": "Show",
+    "hide": "Hide",
+    "adult": "I am 18 or older",
+    "noAccount": "New here?",
+    "haveAccount": "Already have an account?",
+    "demo": "Demo account: {{user}} / {{password}}",
+    "name": "Name",
+    "nameHint": "2 to 40 characters"
+  },
+  "errors": {
+    "email": "Enter an email like name@example.com.",
+    "passwordRequired": "Enter your password.",
+    "passwordShort": "Use at least 8 characters.",
+    "adult": "You must be 18 or older to register.",
+    "badCredentials": "Email or password is wrong. Check both and try again.",
+    "generic": "We couldn't reach the server. Check your connection and try again.",
+    "name": "Use 2 to 40 characters.",
+    "emailTaken": "An account with this email already exists. Log in or use another email."
+  },
+  "footer": {
+    "about": "Free-to-play cricket games. Coins have no cash value and can't be bought or withdrawn.",
+    "adult": "For players aged 18 and over."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page doesn't exist or has moved.",
+    "home": "Go to the home page"
+  }
+}

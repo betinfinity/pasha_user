@@ -86,18 +86,18 @@ export function getSystemTheme(): 'light' | 'dark' {
 export function applyTheme(theme: Theme, mode: ThemeMode) {
   const root = document.documentElement;
   const isDarkMode = mode === 'dark' || (mode === 'system' && getSystemTheme() === 'dark');
-  
+
   // Remove all theme classes
   root.className = root.className.replace(/theme-\w+/g, '');
-  
+
   // Add dark class if needed
   root.classList.toggle('dark', isDarkMode);
-  
+
   // Add theme class if not default light/dark theme
   if (theme.id !== 'light' && theme.id !== 'dark') {
     root.classList.add(`theme-${theme.id}`);
   }
-  
+
   // Apply CSS variables
   Object.entries(theme.colors).forEach(([key, value]) => {
     root.style.setProperty(`--${key}`, value);
@@ -106,7 +106,7 @@ export function applyTheme(theme: Theme, mode: ThemeMode) {
 
 export function saveThemePreference(theme: Theme, mode: ThemeMode) {
   if (typeof window === 'undefined') return;
-  
+
   localStorage.setItem(THEME_STORAGE_KEY, theme.id);
   localStorage.setItem(THEME_MODE_STORAGE_KEY, mode);
 }
@@ -115,18 +115,21 @@ export function getStoredThemePreference(): { theme: Theme; mode: ThemeMode } {
   if (typeof window === 'undefined') {
     return { theme: DEFAULT_THEME, mode: DEFAULT_THEME_MODE };
   }
-  
+
   const storedThemeId = localStorage.getItem(THEME_STORAGE_KEY);
   const storedMode = localStorage.getItem(THEME_MODE_STORAGE_KEY);
-  
+
   let theme = DEFAULT_THEME;
   if (storedThemeId) {
-    const foundTheme = THEMES.find(t => t.id === storedThemeId);
+    const foundTheme = THEMES.find((t) => t.id === storedThemeId);
     if (foundTheme) {
       theme = foundTheme;
     }
   }
-  const mode = storedMode && ['light', 'dark', 'system'].includes(storedMode) ? storedMode as ThemeMode : DEFAULT_THEME_MODE;
-  
+  const mode =
+    storedMode && ['light', 'dark', 'system'].includes(storedMode)
+      ? (storedMode as ThemeMode)
+      : DEFAULT_THEME_MODE;
+
   return { theme, mode };
 }

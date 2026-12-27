@@ -49,16 +49,6 @@ export interface ApiResponse<T = unknown> {
   errors?: Record<string, string[]>;
 }
 
-export interface PaginatedResponse<T> {
-  data: T[];
-  meta: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}
-
 export interface Theme {
   id: string;
   name: string;
@@ -75,28 +65,3 @@ export interface Theme {
 }
 
 export type ThemeMode = 'light' | 'dark' | 'system';
-
-export interface FeatureFlags {
-  betaFeatures: boolean;
-  advancedAnalytics: boolean;
-  experimentalUI: boolean;
-}
-
-export type Language = 'en' | 'es';
-
-export interface TableColumn<T> {
-  id: string;
-  header: string;
-  accessorKey?: keyof T;
-  cell?: (row: T) => React.ReactNode;
-  sortable?: boolean;
-  filterable?: boolean;
-}
-
-export interface FormStep {
-  id: string;
-  title: string;
-  description?: string;
-  component: React.ComponentType<any>;
-  validation?: any;
-}
