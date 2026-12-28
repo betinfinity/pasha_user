@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { usePlayer } from '@/hooks/usePlayer';
 import { useNumber } from '@/hooks/useNumber';
-import { Button } from '@/components/site/Button';
+import { Button } from '@/components/site';
 import './NextBall.css';
 
 const REWARD = 10;
@@ -41,7 +42,9 @@ export function NextBall() {
   const { t } = useTranslation('site');
   const number = useNumber();
   const [score, setScore] = useState(fresh);
-  const [coins, setCoins] = useState(100);
+  const { player, record, signedIn } = usePlayer();
+  const [guestCoins, setGuestCoins] = useState(100);
+  const coins = signedIn ? player.coins : guestCoins;
   const [picked, setPicked] = useState<BallValue | null>(null);
   const [bowling, setBowling] = useState(false);
   const [last, setLast] = useState<{ label: string; right: boolean } | null>(null);
@@ -64,7 +67,8 @@ export function NextBall() {
         balls: s.balls + 1,
         over: s.balls % 6 === 0 ? [ball.value] : [...s.over, ball.value],
       }));
-      if (right) setCoins((c) => c + REWARD);
+      if (right && signedIn) record({ key: 'nextBall', amount: REWARD });
+      else if (right) setGuestCoins((c) => c + REWARD);
       setLast({ label: ball.label, right });
       setBowling(false);
     }, 700);
@@ -122,10 +126,12 @@ export function NextBall() {
       </div>
 
       <div className="board-call">
-        <h1>{t('board.title')}</h1>
+        <h2>{t('board.title')}</h2>
         <p>{t('board.intro', { coins: number(REWARD) })}</p>
         {over ? (
-          <Button onClick={restart}>{t('board.restart')}</Button>
+          <Button className="justify-self-start" onClick={restart}>
+            {t('board.restart')}
+          </Button>
         ) : (
           <div className="board-picks">
             {picks.map((p) => (

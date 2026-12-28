@@ -1,25 +1,14 @@
 import { useTranslation } from 'react-i18next';
+import { Badge } from '@/components/site';
 import { useNumber } from '@/hooks/useNumber';
 import type { Match } from '../data/matches';
+import { useMatchNote } from '../hooks/useMatchNote';
 import './MatchRow.css';
 
 export function MatchRow({ match }: { match: Match }) {
-  const { t, i18n } = useTranslation('site');
+  const { t } = useTranslation('site');
   const number = useNumber();
-  const { key, team, runs, n, hour, minute } = match.note;
-  const time =
-    hour === undefined
-      ? undefined
-      : new Intl.DateTimeFormat(`${i18n.resolvedLanguage}-IN`, {
-          hour: 'numeric',
-          minute: '2-digit',
-        }).format(new Date(2026, 0, 1, hour, minute));
-  const note = t(`matches.${key}`, {
-    team: team && t(`teams.${team}`),
-    runs: runs === undefined ? undefined : number(runs),
-    n: n === undefined ? undefined : number(n),
-    time,
-  });
+  const note = useMatchNote(match.note);
   return (
     <li className="match">
       {[match.home, match.away].map((side) => (
@@ -41,7 +30,9 @@ export function MatchRow({ match }: { match: Match }) {
           )}
         </div>
       ))}
-      <p className="match-note">{note}</p>
+      <p className="match-note">
+        {match.status === 'live' && <Badge tone="live">{t('matches.live')}</Badge>} {note}
+      </p>
     </li>
   );
 }

@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_AUTH_REFRESH_TOKEN_STORAGE_KEY: string;
   readonly VITE_DEFAULT_THEME: string;
   readonly VITE_DEFAULT_LANGUAGE: string;
+  readonly VITE_IMAGEKIT_URL?: string;
 }
 
 interface ImportMeta {

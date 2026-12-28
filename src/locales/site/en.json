@@ -11,7 +11,27 @@
     "hello": "Hi, {{name}}",
     "language": "Language",
     "toDark": "Use dark theme",
-    "toLight": "Use light theme"
+    "toLight": "Use light theme",
+    "quick": "Quick menu",
+    "promotions": "Promotions",
+    "pass": "Cricket Pass",
+    "referral": "Refer a friend",
+    "vip": "VIP",
+    "affiliate": "Affiliate",
+    "rewards": "Rewards",
+    "lottery": "Lottery",
+    "account": "Account",
+    "new": "New",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "hot": "Hot",
+    "slots": "Slots",
+    "live": "Live Casino",
+    "crash": "Crash",
+    "cricket": "Cricket",
+    "table": "Table Games",
+    "fast": "Fast",
+    "fishing": "Fishing"
   },
   "board": {
     "title": "Call the next ball",
@@ -47,16 +67,6 @@
       "title": "Six balls to win it",
       "text": "Chase the target in Super Over.",
       "cta": "See the games"
-    },
-    "fixtures": {
-      "title": "Four matches this week",
-      "text": "Follow the score ball by ball, from the toss to the last over.",
-      "cta": "See the matches"
-    },
-    "join": {
-      "title": "Start with 100 free coins",
-      "text": "Coins are for play only. They have no cash value.",
-      "cta": "Register"
     }
   },
   "matches": {
@@ -70,7 +80,8 @@
     "firstInnings": "First innings",
     "startsToday": "Today, {{time}}",
     "startsTomorrow": "Tomorrow, {{time}}",
-    "wonByRuns": "{{team}} won by {{n}} runs"
+    "wonByRuns": "{{team}} won by {{n}} runs",
+    "sample": "Sample fixtures"
   },
   "teams": {
     "kites": "Harbour Kites",
@@ -84,9 +95,6 @@
     "title": "Games",
     "search": "Search games",
     "all": "All",
-    "batting": "Batting",
-    "fielding": "Bowling and fielding",
-    "quiz": "Quiz and strategy",
     "none": "No games match “{{query}}”. Check the spelling or show all games.",
     "showAll": "Show all games",
     "loginToPlay": "Log in to play",
@@ -139,7 +147,8 @@
     "haveAccount": "Already have an account?",
     "demo": "Demo account: {{user}} / {{password}}",
     "name": "Name",
-    "nameHint": "2 to 40 characters"
+    "nameHint": "2 to 40 characters",
+    "loginIntro": "Welcome!"
   },
   "errors": {
     "email": "Enter an email like name@example.com.",
@@ -152,12 +161,341 @@
     "emailTaken": "An account with this email already exists. Log in or use another email."
   },
   "footer": {
-    "about": "Free-to-play cricket games. Coins have no cash value and can't be bought or withdrawn.",
-    "adult": "For players aged 18 and over."
+    "about": "Free-to-play games. Coins have no cash value and can't be bought or withdrawn.",
+    "adult": "For players aged 18 and over.",
+    "explore": "Explore",
+    "help": "Help and information",
+    "rights": "© {{year}} Babu88. All rights reserved.",
+    "readMore": "Read more"
   },
   "notFound": {
     "title": "Page not found",
     "text": "This page doesn't exist or has moved.",
     "home": "Go to the home page"
+  },
+  "join": {
+    "title": "Create your account and play",
+    "step": "Step {{n}}",
+    "account": "Create an account",
+    "play": "Pick a game",
+    "coins": "Collect free coins"
+  },
+  "claim": {
+    "cta": "Claim {{coins}} coins",
+    "done": "Claimed",
+    "added": "{{coins}} coins added.",
+    "login": "Log in to claim"
+  },
+  "levels": {
+    "coins": "{{coins}} coins",
+    "needs": "Earn {{coins}} coins in total",
+    "bonus": "{{coins}} coin bonus"
+  },
+  "promotions": {
+    "offers": "Bonus offers",
+    "types": {
+      "all": "All",
+      "new": "New players",
+      "daily": "Daily",
+      "members": "Members"
+    },
+    "none": "No promotions here right now. See the other tabs.",
+    "daily": {
+      "title": "Daily coins",
+      "text": "Collect {{coins}} free coins once a day."
+    },
+    "wheel": {
+      "title": "Daily wheel",
+      "text": "One free spin a day, with up to 100 coins to win.",
+      "cta": "Go to the wheel"
+    },
+    "ticket": {
+      "title": "Free lottery ticket",
+      "text": "Get a free four-digit ticket every day.",
+      "cta": "Get a ticket"
+    },
+    "welcome": {
+      "title": "100 coins to start",
+      "text": "Create an account and your first 100 coins are ready.",
+      "cta": "Register"
+    },
+    "friends": {
+      "title": "Play with friends",
+      "text": "Share your link and invite your team.",
+      "cta": "Get your link"
+    },
+    "pass": {
+      "title": "Cricket Pass bonuses",
+      "text": "Each level you reach unlocks more coins.",
+      "cta": "See the levels"
+    }
+  },
+  "pass": {
+    "intro": "Earn coins to climb ten levels. Each level has a bonus you can claim once.",
+    "level": "Level {{n}}",
+    "levels": "Levels",
+    "progress": "Coins earned towards the next level"
+  },
+  "vip": {
+    "title": "VIP membership",
+    "intro": "Seven tiers, reached by playing. Tiers are never for sale and never expire.",
+    "tiers": "VIP tiers",
+    "yours": "Your tier",
+    "member": "Member",
+    "progress": "Coins earned towards the next tier",
+    "benefits": "Tier bonuses",
+    "tier": "Tier",
+    "earned": "Coins earned in total",
+    "bonus": "One-time bonus",
+    "bronze": "Bronze",
+    "silver": "Silver",
+    "gold": "Gold",
+    "emerald": "Emerald",
+    "sapphire": "Sapphire",
+    "platinum": "Platinum",
+    "diamond": "Diamond",
+    "faq": [
+      {
+        "title": "How do I move up a tier?",
+        "text": "Every coin you earn counts. You move up as soon as your total reaches the next tier."
+      },
+      {
+        "title": "Do I lose my tier if I spend coins?",
+        "text": "No. Tiers count what you have earned, not what you have left."
+      }
+    ]
+  },
+  "referral": {
+    "intro": "Share your link and bring your friends into the game.",
+    "code": "Your referral code",
+    "copy": "Copy link",
+    "copied": "Link copied.",
+    "copyFailed": "Couldn't copy. Select the link above and copy it.",
+    "joined": "Friends joined: {{n}}",
+    "how": "How it works",
+    "share": "Log in and copy your personal link.",
+    "join": "Send it to friends aged 18 or over.",
+    "reward": "They register and start with 100 free coins."
+  },
+  "affiliate": {
+    "intro": "Do you run a cricket page, club or website? Work with us.",
+    "cta": "Contact us",
+    "creators": {
+      "title": "Creators",
+      "text": "Share match predictions and game clips with your followers."
+    },
+    "clubs": {
+      "title": "Clubs",
+      "text": "Give your members a friendly game between matches."
+    },
+    "sites": {
+      "title": "Websites",
+      "text": "Add our games and scores to your cricket coverage."
+    },
+    "faq": [
+      {
+        "title": "How do I join?",
+        "text": "Send us your page or club name and how many people follow it."
+      },
+      {
+        "title": "Who can be an affiliate?",
+        "text": "Anyone aged 18 or over whose audience is also adult."
+      }
+    ]
+  },
+  "rewards": {
+    "intro": "Spend your coins on items for your profile. Items have no cash value.",
+    "sort": "Sort by",
+    "low": "Lowest price first",
+    "high": "Highest price first",
+    "get": "Get item",
+    "owned": "Yours",
+    "missing": "{{coins}} more coins needed",
+    "added": "{{item}} is now on your profile.",
+    "goldenBat": "Golden bat",
+    "nightBall": "Pink night ball",
+    "captainCap": "Captain's cap",
+    "trophyBadge": "Champion badge",
+    "stadiumFrame": "Stadium frame",
+    "teamShirt": "Team shirt"
+  },
+  "wheel": {
+    "title": "Daily wheel",
+    "intro": "Spin once a day for free. Every slice wins coins.",
+    "spin": "Spin the wheel",
+    "spinning": "Spinning…",
+    "used": "You've used today's spin. Come back tomorrow."
+  },
+  "lottery": {
+    "title": "Free 4-digit lottery",
+    "intro": "One free ticket a day. Match the four digits to win coins.",
+    "first": "1st prize",
+    "second": "2nd prize",
+    "third": "3rd prize",
+    "special": "Special prize",
+    "consolation": "Consolation prize",
+    "closes": "Tickets close in",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "seconds": "Seconds",
+    "yours": "Today's ticket",
+    "none": "You haven't taken today's ticket yet.",
+    "login": "Log in or register to get your ticket.",
+    "get": "Get free ticket",
+    "results": "Results",
+    "example": "Example numbers. Draws have not started yet."
+  },
+  "account": {
+    "profile": "My profile",
+    "history": "Coin history",
+    "inbox": "Inbox",
+    "voucher": "Voucher",
+    "toRewards": "Go to rewards",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "items": "Your items",
+    "noItems": "Items you get from Rewards appear here."
+  },
+  "history": {
+    "filter": {
+      "all": "All",
+      "added": "Added",
+      "spent": "Spent"
+    },
+    "none": "Nothing here yet.",
+    "welcome": "Welcome coins",
+    "nextBall": "Call the next ball",
+    "daily": "Daily coins",
+    "wheel": "Daily wheel",
+    "pass": "Cricket Pass bonus",
+    "vip": "VIP bonus",
+    "reward": "Reward item",
+    "voucher": "Voucher"
+  },
+  "voucher": {
+    "code": "Voucher code",
+    "demo": "Demo code: {{code}}",
+    "use": "Use voucher",
+    "wrong": "This code isn't valid. Check the spelling and try again.",
+    "used": "You've already used this voucher."
+  },
+  "inbox": {
+    "welcome": {
+      "title": "Welcome to the team",
+      "text": "Your first 100 coins are in your account. Try calling the next ball on the Matches page."
+    },
+    "wheel": {
+      "title": "Your free spin is ready",
+      "text": "Open Rewards and spin the daily wheel."
+    },
+    "pass": {
+      "title": "Claim your first Cricket Pass bonus",
+      "text": "You start at level 1, so your first bonus is waiting on the Cricket Pass page."
+    }
+  },
+  "info": {
+    "faq": {
+      "title": "Questions and answers",
+      "items": [
+        {
+          "title": "How old must I be?",
+          "text": "You must be 18 or older to have an account."
+        },
+        {
+          "title": "Do coins cost money?",
+          "text": "No. Coins are free and can't be bought, sold or exchanged for cash."
+        },
+        {
+          "title": "How do I get more coins?",
+          "text": "Collect daily coins, spin the wheel, call the next ball correctly, or claim Cricket Pass bonuses."
+        },
+        {
+          "title": "I forgot my password. What now?",
+          "text": "Contact us from the email address on your account."
+        }
+      ]
+    },
+    "about": {
+      "title": "About us",
+      "items": [
+        {
+          "title": "Cricket, for fun",
+          "text": "Babu88 is a place for short cricket games and match scores."
+        },
+        {
+          "title": "Free to play",
+          "text": "You play with free coins. No payment details are needed."
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact us",
+      "items": [
+        {
+          "title": "Email",
+          "text": "Write from the address on your account and describe the problem. Never send us your password."
+        }
+      ]
+    },
+    "responsible": {
+      "title": "Responsible play",
+      "items": [
+        {
+          "title": "Keep it a game",
+          "text": "Decide how long you want to play before you start, and take breaks."
+        },
+        {
+          "title": "Adults only",
+          "text": "Accounts are for people aged 18 and over. Don't share yours with children."
+        },
+        {
+          "title": "Need a break?",
+          "text": "Ask us to close your account at any time."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms",
+      "items": [
+        {
+          "title": "Draft",
+          "text": "These terms are a draft and will be replaced before launch."
+        },
+        {
+          "title": "Your account",
+          "text": "One account per person, aged 18 or over. Keep your password private."
+        },
+        {
+          "title": "Coins",
+          "text": "Coins and items have no cash value and can't be bought, sold or withdrawn."
+        }
+      ]
+    }
+  },
+  "home": {
+    "hotGames": "Hot games",
+    "welcome": "Welcome to Babu88.",
+    "phoneTitle": "Play on your phone.",
+    "phoneText": "Nothing to download. Open this site in your phone’s browser."
+  },
+  "browse": {
+    "all": "Every game in one place",
+    "free": "Free to play. Coins have no cash value.",
+    "filters": "Game types",
+    "sort": "Sort games by:",
+    "popular": "Featured first",
+    "az": "Name, A to Z",
+    "za": "Name, Z to A",
+    "pages": "Pages",
+    "page": "Page {{n}}",
+    "prev": "Previous page",
+    "next": "Next page",
+    "slots": "Match the symbols on every spin",
+    "live": "Classic tables, hosted live",
+    "crash": "Stop before it falls",
+    "cricket": "Bat, bowl and read the game",
+    "table": "Cards and dice at your own pace",
+    "fast": "Quick rounds, quick results",
+    "fishing": "Cast your line and land the big one"
   }
 }

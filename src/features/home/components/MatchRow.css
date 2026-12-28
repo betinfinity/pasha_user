@@ -1,5 +1,5 @@
 .match-list {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid rgb(var(--line));
 }
 .match {
   display: grid;
@@ -7,7 +7,7 @@
   gap: var(--s2) var(--s6);
   align-items: center;
   padding-block: var(--s4);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgb(var(--line));
 }
 .match-side {
   display: flex;
@@ -20,17 +20,17 @@
   font-weight: 650;
 }
 .match-score {
-  color: var(--ink-soft);
+  color: rgb(var(--ink-soft));
   font-size: var(--text-s);
 }
 .match-score strong {
-  color: var(--ink);
+  color: rgb(var(--ink));
   font-size: var(--text-l);
   font-stretch: 80%;
   font-variant-numeric: tabular-nums;
 }
 .match-note {
-  color: var(--ink-soft);
+  color: rgb(var(--ink-soft));
 }
 @media (max-width: 60rem) {
   .match {

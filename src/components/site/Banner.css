@@ -2,52 +2,57 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   height: 100%;
-  min-height: 17rem;
+  min-height: clamp(17.5rem, 20.9vw, 34rem);
 }
 .banner-copy {
   display: grid;
   align-content: center;
   justify-items: start;
   gap: var(--s3);
-  padding: var(--s6);
+  padding: var(--s6) var(--s6) var(--s6) max(4.5rem, calc((100% - var(--width)) / 2));
 }
-.banner-copy p {
-  max-width: 40ch;
+.banner-copy h2 {
+  font-size: clamp(1.75rem, 3.2vw, 4rem);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
-.banner .banner-cta {
-  margin-top: var(--s2);
-  border-color: transparent;
-  background: #fff;
-  color: #14231f;
-}
-.banner .banner-cta:hover {
-  background: #e6eff3;
-}
-.banner .game-art {
+.banner-image {
+  object-fit: cover;
   width: 100%;
-  height: 100%;
+  height: 0;
+  min-height: 100%;
 }
-.banner-red {
-  background: #8c1622;
-  color: #fff;
+/* Rounded banner inside the page width */
+.banner-panel {
+  min-height: clamp(15rem, 18.7vw, 26rem);
+  border-radius: 1.25rem;
+  background-image: radial-gradient(circle at 80% 50%, rgb(var(--brand) / 0.35), transparent 55%);
+  background-color: rgb(var(--board-deep));
+  overflow: hidden;
 }
-.banner-green {
-  background: #0f3d34;
-  color: #fff;
+.banner-panel .banner-copy {
+  padding: var(--s5) var(--s5) var(--s7);
 }
-.banner-willow {
-  background: #e6c28a;
-  color: #14231f;
+.banner-panel .banner-copy h2 {
+  font-size: clamp(1.5rem, 2.2vw, 2.75rem);
+}
+.banner-panel .banner-image {
+  object-fit: contain;
+  padding: var(--s5);
 }
 @media (max-width: 44rem) {
   .banner {
     grid-template: 9rem 1fr / 1fr;
   }
-  .banner .game-art {
+  .banner-image {
     order: -1;
   }
   .banner-copy {
     align-content: start;
-    padding: var(--s5) var(--s4);
+    padding: var(--s4) var(--s4) var(--s7);
+  }
+  .banner-panel .banner-image {
+    padding: var(--s4) var(--s4) 0;
   }
 }

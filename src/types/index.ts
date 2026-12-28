@@ -48,20 +48,3 @@ export interface ApiResponse<T = unknown> {
   success: boolean;
   errors?: Record<string, string[]>;
 }
-
-export interface Theme {
-  id: string;
-  name: string;
-  colors: {
-    background: string;
-    foreground: string;
-    primary: string;
-    secondary: string;
-    accent: string;
-    muted: string;
-    border: string;
-    destructive: string;
-  };
-}
-
-export type ThemeMode = 'light' | 'dark' | 'system';

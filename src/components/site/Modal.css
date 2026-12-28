@@ -3,19 +3,19 @@
   padding: 0;
   border: 0;
   border-radius: var(--r-panel);
-  background: var(--surface);
-  color: var(--ink);
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
   overflow: hidden auto;
 }
 .modal::backdrop {
-  background: rgb(6 28 23 / 0.7);
+  background: rgb(0 0 0 / 0.7);
 }
 .modal-body {
   display: grid;
   gap: var(--s4);
   padding: var(--s5);
 }
-.modal .game-art {
+.modal-image {
   margin: calc(var(--s5) * -1) calc(var(--s5) * -1) 0;
   width: calc(100% + var(--s5) * 2);
   max-width: none;

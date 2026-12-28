@@ -1,9 +1,0 @@
-.language {
-  min-height: 2.5rem;
-  padding-inline: var(--s2);
-  border: 1.5px solid var(--board-ink-soft);
-  border-radius: var(--r-control);
-  background: var(--board);
-  color: var(--board-ink);
-  font-size: var(--text-s);
-}

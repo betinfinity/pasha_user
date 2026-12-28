@@ -1,0 +1,28 @@
+.notice {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: rgb(var(--board));
+  color: rgb(var(--board-ink));
+  font-size: var(--text-s);
+  font-weight: 600;
+}
+.notice p {
+  width: max-content;
+  padding: 0.5rem 1rem 0.5rem 100%;
+  animation: notice 24s linear infinite;
+}
+.notice:hover p {
+  animation-play-state: paused;
+}
+@keyframes notice {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice p {
+    width: auto;
+    padding-left: 1rem;
+    animation: none;
+  }
+}

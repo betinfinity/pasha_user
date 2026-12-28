@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import './LanguageSwitcher.css';
 
 // To add a language: create src/locales/site/<code>.json, register it in src/utils/i18n.ts, add a line here.
 const languages = [
@@ -13,7 +12,7 @@ export function LanguageSwitcher() {
   const current = languages.find((l) => l.code === i18n.resolvedLanguage)?.code ?? 'en';
   return (
     <select
-      className="language"
+      className="min-h-10 rounded-full border-r-8 border-transparent bg-sunk pl-3 text-sm font-medium text-ink"
       aria-label={t('nav.language')}
       value={current}
       onChange={(e) => i18n.changeLanguage(e.target.value)}

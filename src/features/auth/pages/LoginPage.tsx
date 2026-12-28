@@ -4,8 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { z } from 'zod';
 
-import { Button } from '@/components/site/Button';
-import { Input } from '@/components/site/Input';
+import { Button, Input } from '@/components/site';
 import { useAppDispatch } from '@/hooks/redux';
 import { useLoginMutation } from '../api/authApi';
 import { AuthPanel } from '../components/AuthPanel';
@@ -41,7 +40,7 @@ export function LoginPage() {
   return (
     <AuthPanel
       title={t('auth.loginTitle')}
-      art="highCatch"
+      intro={t('auth.loginIntro')}
       formError={getFormError(error, 'badCredentials')}
       onSubmit={handleSubmit(onSubmit)}
       footer={
@@ -54,6 +53,7 @@ export function LoginPage() {
       }
     >
       <Input
+        required
         label={t('auth.email')}
         type="email"
         autoComplete="username"
@@ -61,17 +61,18 @@ export function LoginPage() {
         {...register('email')}
       />
       <Input
+        required
         label={t('auth.password')}
         type="password"
         autoComplete="current-password"
         error={errorText(errors.password?.message)}
         {...register('password')}
       />
-      <Button type="submit" block loading={isLoading}>
+      <Button type="submit" size="l" block loading={isLoading}>
         {t('nav.login')}
       </Button>
       {/* Remove together with api/mockAuth.ts */}
-      <p className="auth-demo">
+      <p className="text-center text-sm text-ink-soft">
         {t('auth.demo', { user: 'user@example.com', password: 'user123' })}
       </p>
     </AuthPanel>

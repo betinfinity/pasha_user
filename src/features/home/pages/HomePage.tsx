@@ -1,145 +1,61 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Banner } from '@/components/site/Banner';
-import { BannerSlider } from '@/components/site/BannerSlider';
-import { Button } from '@/components/site/Button';
-import { GameArt, type ArtName } from '@/components/site/GameArt';
-import { GameCard } from '@/components/site/GameCard';
-import { ImageGrid } from '@/components/site/ImageGrid';
-import { Input } from '@/components/site/Input';
-import { MatchRow } from '../components/MatchRow';
-import { Modal } from '@/components/site/Modal';
-import { NextBall } from '../components/NextBall';
-import { Tabs } from '@/components/site/Tabs';
-import { useIsAuthenticated } from '@/hooks/redux';
-import { banners } from '../data/banners';
-import { gameCategories, games, type GameCategory } from '../data/games';
-import { matches, matchStatuses, type MatchStatus } from '../data/matches';
-import './HomePage.css';
+import { Banner, BannerSlider, PictureLink } from '@/components/site';
+import { IMAGES } from '@/constants/images';
+import { HotGames } from '../components/HotGames';
+import { JoinSteps } from '../components/JoinSteps';
+import { MatchStrip } from '../components/MatchStrip';
+import { Notice } from '../components/Notice';
+import { PhoneSection } from '../components/PhoneSection';
+import { PromoCards } from '../components/PromoCards';
+import { banners, features } from '../data/banners';
 
 export function HomePage() {
   const { t } = useTranslation('site');
   return (
-    <>
-      <div className="wrap home-top">
-        <NextBall />
-        <BannerSlider
-          items={banners}
-          renderItem={(b) => (
-            <Banner
-              tone={b.tone}
-              art={b.art}
-              to={b.to}
-              title={t(`banner.${b.id}.title`)}
-              text={t(`banner.${b.id}.text`)}
-              cta={t(`banner.${b.id}.cta`)}
-            />
-          )}
-        />
-      </div>
-      <Matches />
-      <Games />
-    </>
-  );
-}
-
-function Matches() {
-  const { t } = useTranslation('site');
-  const [status, setStatus] = useState<MatchStatus>('live');
-  return (
-    <section id="matches" className="section wrap">
-      <h2 className="section-title">{t('matches.title')}</h2>
-      <Tabs
-        label={t('matches.title')}
-        value={status}
-        onChange={setStatus}
-        items={matchStatuses.map((s) => ({ value: s, label: t(`matches.${s}`) }))}
-      />
-      <ul className="match-list">
-        {matches
-          .filter((m) => m.status === status)
-          .map((m) => (
-            <MatchRow key={m.id} match={m} />
-          ))}
-      </ul>
-    </section>
-  );
-}
-
-function Games() {
-  const { t } = useTranslation('site');
-  const isAuthenticated = useIsAuthenticated();
-  const [category, setCategory] = useState<GameCategory>('all');
-  const [query, setQuery] = useState('');
-  const [openGame, setOpenGame] = useState<ArtName | null>(null);
-  const needle = query.trim().toLowerCase();
-  const shown = games.filter(
-    (g) =>
-      (category === 'all' || g.category === category) &&
-      t(`games.${g.id}.name`).toLowerCase().includes(needle)
-  );
-  const showAll = () => {
-    setCategory('all');
-    setQuery('');
-  };
-
-  return (
-    <section id="games" className="section wrap">
-      <h2 className="section-title">{t('games.title')}</h2>
-      <div className="games-filter">
-        <Tabs
-          label={t('games.title')}
-          value={category}
-          onChange={setCategory}
-          items={gameCategories.map((c) => ({ value: c, label: t(`games.${c}`) }))}
-        />
-        <Input
-          label={t('games.search')}
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-      </div>
-      {shown.length ? (
-        <ImageGrid
-          items={shown}
-          renderItem={(g) => (
-            <GameCard
-              art={g.id}
-              image={g.image}
-              title={t(`games.${g.id}.name`)}
-              text={t(`games.${g.id}.text`)}
-              onSelect={() => setOpenGame(g.id)}
-            />
-          )}
-        />
-      ) : (
-        <div className="games-empty">
-          <p>{t('games.none', { query: query.trim() })}</p>
-          <Button variant="secondary" onClick={showAll}>
-            {t('games.showAll')}
-          </Button>
-        </div>
-      )}
-      <Modal
-        open={Boolean(openGame)}
-        title={openGame ? t(`games.${openGame}.name`) : ''}
-        onClose={() => setOpenGame(null)}
-      >
-        {openGame && (
-          <>
-            <GameArt name={openGame} />
-            <p>{t(`games.${openGame}.text`)}</p>
-            {isAuthenticated && <p>{t('games.soon')}</p>}
-            <div className="modal-actions">
-              {!isAuthenticated && <Button to="/login">{t('games.loginToPlay')}</Button>}
-              <Button variant="secondary" onClick={() => setOpenGame(null)}>
-                {t('games.close')}
-              </Button>
-            </div>
-          </>
+    <div className="bg-surface">
+      <h1 className="sr-only">Babu88</h1>
+      <BannerSlider
+        label={t('banner.label')}
+        items={banners}
+        renderItem={({ image, alt, to }) => (
+          <PictureLink
+            image={image}
+            alt={alt}
+            to={to}
+            className="h-36 bg-board md:aspect-[1920/380] md:h-auto"
+          />
         )}
-      </Modal>
-    </section>
+      />
+      <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-6 pt-6">
+        <Notice />
+        <JoinSteps />
+        <HotGames />
+        <BannerSlider
+          label={t('nav.promotions')}
+          arrows={false}
+          items={features}
+          renderItem={(f) => (
+            <Banner
+              tone="dark"
+              panel
+              image={f.image}
+              to={f.to}
+              title={t(`${f.id}.title`)}
+              text={t(`${f.id}.intro`)}
+              cta={t(f.cta)}
+            />
+          )}
+        />
+        <PictureLink
+          image={IMAGES.home.ambassador}
+          alt="Babu88 official brand ambassador 2025/2026: Samira Khan Mahi"
+          to="/promotions"
+          className="overflow-hidden rounded-panel"
+        />
+        <MatchStrip />
+        <PromoCards />
+        <PhoneSection />
+      </div>
+    </div>
   );
 }

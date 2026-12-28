@@ -1,22 +1,16 @@
-import './Logo.css';
+import { IMAGES } from '@/constants/images';
 
-const loop =
-  'M24 14C19 6 15 3 10.5 3a11 11 0 0 0 0 22C15 25 19 22 24 14S33 3 37.5 3a11 11 0 0 1 0 22C33 25 29 22 24 14z';
-
-export function Logo() {
+/** The name as a picture. Use onDark on bars that are dark in both themes. */
+export function Logo({ onDark = false }: { onDark?: boolean }) {
+  const size = 'h-auto w-28 md:w-40';
   return (
-    <span className="logo">
-      <svg viewBox="-3 -1 54 30" aria-hidden="true">
-        <path d={loop} fill="none" stroke="currentColor" strokeWidth="6" />
-        <path
-          d={loop}
-          fill="none"
-          stroke="var(--primary)"
-          strokeWidth="1.6"
-          strokeDasharray="2.4 2"
-        />
-      </svg>
-      BetInfinity
+    <span className="inline-flex items-center">
+      {!onDark && <img src={IMAGES.logo} alt="Babu88" className={`${size} dark:hidden`} />}
+      <img
+        src={IMAGES.logoOnDark}
+        alt="Babu88"
+        className={onDark ? size : `${size} hidden dark:block`}
+      />
     </span>
   );
 }

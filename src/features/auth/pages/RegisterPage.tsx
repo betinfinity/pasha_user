@@ -4,9 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useLocation } from 'react-router-dom';
 import { z } from 'zod';
 
-import { Button } from '@/components/site/Button';
-import { Checkbox } from '@/components/site/Checkbox';
-import { Input } from '@/components/site/Input';
+import { Button, Checkbox, Input } from '@/components/site';
 import { useAppDispatch } from '@/hooks/redux';
 import { useRegisterMutation } from '../api/authApi';
 import { AuthPanel } from '../components/AuthPanel';
@@ -48,7 +46,7 @@ export function RegisterPage() {
     <AuthPanel
       title={t('auth.registerTitle')}
       intro={t('auth.registerIntro')}
-      art="middleIt"
+      wide
       formError={getFormError(error, 'emailTaken')}
       onSubmit={handleSubmit(onSubmit)}
       footer={
@@ -61,6 +59,7 @@ export function RegisterPage() {
       }
     >
       <Input
+        required
         label={t('auth.name')}
         hint={t('auth.nameHint')}
         autoComplete="name"
@@ -68,6 +67,7 @@ export function RegisterPage() {
         {...register('name')}
       />
       <Input
+        required
         label={t('auth.email')}
         type="email"
         autoComplete="email"
@@ -75,6 +75,7 @@ export function RegisterPage() {
         {...register('email')}
       />
       <Input
+        required
         label={t('auth.password')}
         hint={t('auth.passwordHint')}
         type="password"
@@ -87,7 +88,7 @@ export function RegisterPage() {
         error={errorText(errors.adult?.message)}
         {...register('adult')}
       />
-      <Button type="submit" block loading={isLoading}>
+      <Button type="submit" size="l" block loading={isLoading}>
         {t('nav.register')}
       </Button>
     </AuthPanel>
