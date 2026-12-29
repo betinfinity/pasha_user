@@ -12,13 +12,13 @@ Use only images we made, or have a licence or written permission for. Record the
 
 The Babu88 images (`banners`, `home`, `icons`, the `.webp` files in `games` and `promotions`) were added on 2026-12-28. The project owner said they are on the Babu88 developer team and this is an internal project. No written permission has been seen. Before this goes public, get it in writing (T-19) from Babu88, and check that it covers the players, the ambassador and each game provider's artwork.
 
-Not added: team and ambassador marks for the footer, and payment, GamCare, social and app-download pictures, because this app has none of those relationships or features yet.
+Not added, as we have no files: team and ambassador marks for the footer, and payment, GamCare and app-download pictures. The footer shows initials for teams and ambassadors; to add a mark, put it in `public/images`, add it to `IMAGES`, and set `logo` in `src/constants/site.ts` (80x80, transparent). Use the GamCare mark only with GamCare's permission.
 
 ## Slots by page
 
 | Page                                            | Section                                 | Component                             | Image list to edit                                  | Size to supply                           |
 | ----------------------------------------------- | --------------------------------------- | ------------------------------------- | --------------------------------------------------- | ---------------------------------------- |
-| All                                             | Logo                                    | `Logo`                                | `IMAGES.logo`, `IMAGES.logoOnDark`                  | SVG, 746x122                              |
+| All                                             | Logo                                    | `Logo`                                | `IMAGES.logo`, `IMAGES.logoOnDark`                  | SVG, 746x122                             |
 | All                                             | Menu hover popup                        | `MainNav`                             | `navLinks.ts`, `games.ts`                           | Uses the game, VIP and reward images     |
 | Home                                            | Top slider                              | `BannerSlider` > `PictureLink`        | `features/home/data/banners.ts` (`banners`)         | 1920x380                                 |
 | Home                                            | Rounded middle slider                   | `BannerSlider` > `Banner`             | `features/home/data/banners.ts` (`features`)        | 1280x800, transparent                    |
@@ -34,7 +34,7 @@ Not added: team and ambassador marks for the footer, and payment, GamCare, socia
 | Rewards, Profile                                | Items                                   | `RewardsPage`, `ProfilePage`          | `IMAGES.rewards`                                    | 1280x800                                 |
 | Lottery                                         | Today's ticket                          | `LotteryPage`                         | `IMAGES.pages.ticket`                               | 1280x800, transparent                    |
 
-Matches, Daily wheel, Login, Register and the information pages have no images of their own. The footer has only the logo.
+Matches, Daily wheel, Login and the information pages have no images of their own. Register shows the left 750x240 of `IMAGES.home.register`, so keep the title and person there, and a flag from `IMAGES.flags` beside the currency. The footer has only the logo.
 
 ## How images are cropped
 

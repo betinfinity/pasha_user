@@ -1,6 +1,10 @@
 export interface User {
   id: string;
-  email: string;
+  username: string;
+  /** Accounts made on the register page have a username and mobile number instead. */
+  email?: string;
+  mobile?: string;
+  currency?: string;
   name: string;
   firstName?: string;
   lastName?: string;
@@ -31,15 +35,18 @@ export interface AuthState {
 }
 
 export interface LoginCredentials {
-  email: string;
+  username: string;
   password: string;
 }
 
 export interface RegisterData {
-  email: string;
+  username: string;
   password: string;
-  name: string;
   confirmPassword: string;
+  currency: string;
+  /** With the country code, such as +919876543210. */
+  mobile: string;
+  referralCode?: string;
 }
 
 export interface ApiResponse<T = unknown> {

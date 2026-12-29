@@ -4,6 +4,7 @@ import { User, UserRole, LoginCredentials, RegisterData, AuthTokens, ApiResponse
 const mockUsers: User[] = [
   {
     id: '1',
+    username: 'admin',
     name: 'Admin User',
     email: 'admin@example.com',
     role: UserRole.ADMIN,
@@ -13,6 +14,7 @@ const mockUsers: User[] = [
   },
   {
     id: '2',
+    username: 'user',
     name: 'Regular User',
     email: 'user@example.com',
     role: UserRole.USER,
@@ -24,15 +26,15 @@ const mockUsers: User[] = [
 
 // Mock passwords (in real app, these would be hashed)
 const mockPasswords: Record<string, string> = {
-  'admin@example.com': 'admin123',
-  'user@example.com': 'user123',
+  admin: 'admin123',
+  user: 'user123',
 };
 
 // Generate mock JWT token
 function generateMockToken(user: User): string {
   const payload = {
     sub: user.id,
-    email: user.email,
+    username: user.username,
     role: user.role,
     exp: Math.floor(Date.now() / 1000) + 60 * 60, // 1 hour
     iat: Math.floor(Date.now() / 1000),
@@ -63,8 +65,8 @@ export const mockAuthService = {
   ): Promise<ApiResponse<{ user: User; tokens: AuthTokens }>> {
     await delay(800); // Simulate network delay
 
-    const user = mockUsers.find((u) => u.email === credentials.email);
-    const expectedPassword = mockPasswords[credentials.email];
+    const user = mockUsers.find((u) => u.username === credentials.username);
+    const expectedPassword = mockPasswords[credentials.username];
 
     if (!user || credentials.password !== expectedPassword) {
       throw {
@@ -72,7 +74,7 @@ export const mockAuthService = {
           status: 401,
           data: {
             success: false,
-            message: 'Invalid email or password',
+            message: 'Invalid username or password',
             data: null,
           },
         },
@@ -108,14 +110,14 @@ export const mockAuthService = {
     await delay(1000);
 
     // Check if user already exists
-    const existingUser = mockUsers.find((u) => u.email === userData.email);
+    const existingUser = mockUsers.find((u) => u.username === userData.username);
     if (existingUser) {
       throw {
         response: {
           status: 400,
           data: {
             success: false,
-            message: 'User with this email already exists',
+            message: 'This username is taken',
             data: null,
           },
         },
@@ -139,8 +141,10 @@ export const mockAuthService = {
     // Create new user
     const newUser: User = {
       id: (mockUsers.length + 1).toString(),
-      name: userData.name,
-      email: userData.email,
+      username: userData.username,
+      name: userData.username,
+      mobile: userData.mobile,
+      currency: userData.currency,
       role: UserRole.USER,
       isActive: true,
       createdAt: new Date().toISOString(),
@@ -148,7 +152,7 @@ export const mockAuthService = {
     };
 
     mockUsers.push(newUser);
-    mockPasswords[userData.email] = userData.password;
+    mockPasswords[userData.username] = userData.password;
 
     const tokens: AuthTokens = {
       accessToken: generateMockToken(newUser),

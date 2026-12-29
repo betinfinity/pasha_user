@@ -30,7 +30,7 @@ export const newPlayer: PlayerData = {
 export const canRecord = (player: PlayerData, { amount = 0, claim }: PlayerEvent) =>
   player.coins + amount >= 0 && !(claim && player.claimed.includes(claim));
 
-type PlayerState = Record<string, PlayerData>; // by email
+type PlayerState = Record<string, PlayerData>; // by email, or username for accounts without one
 
 function load(): PlayerState {
   try {
@@ -47,14 +47,14 @@ export const playerSlice = createSlice({
   initialState: load,
   reducers: {
     record: {
-      prepare: (event: PlayerEvent & { email: string }) => ({
+      prepare: (event: PlayerEvent & { playerId: string }) => ({
         payload: { ...event, at: new Date().toISOString() },
       }),
-      reducer: (state, action: PayloadAction<PlayerEvent & { email: string; at: string }>) => {
-        const { email, key, amount = 0, claim, at } = action.payload;
-        const player = state[email] ?? newPlayer;
+      reducer: (state, action: PayloadAction<PlayerEvent & { playerId: string; at: string }>) => {
+        const { playerId, key, amount = 0, claim, at } = action.payload;
+        const player = state[playerId] ?? newPlayer;
         if (!canRecord(player, action.payload)) return;
-        state[email] = {
+        state[playerId] = {
           coins: player.coins + amount,
           earned: player.earned + Math.max(amount, 0),
           claimed: claim ? [...player.claimed, claim] : player.claimed,

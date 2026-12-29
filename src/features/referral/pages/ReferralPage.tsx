@@ -11,7 +11,7 @@ export function ReferralPage() {
   const number = useNumber();
   const user = useCurrentUser();
   const [copied, setCopied] = useState<boolean | null>(null);
-  // TODO(T-15): use the code from the API, and read ?ref= when registering
+  // TODO(T-15): use the code from the API. The register page fills in ?ref= but nothing checks it yet
   const code = user && `BB${user.id.padStart(5, '0')}`;
   const link = `${window.location.origin}/register?ref=${code}`;
   return (

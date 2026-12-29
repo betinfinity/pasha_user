@@ -13,8 +13,8 @@ import { getFormError } from '../utils';
 
 // Messages are keys under "errors" in src/locales/site
 const loginSchema = z.object({
-  email: z.string().trim().email('email'),
-  password: z.string().min(1, 'passwordRequired'),
+  username: z.string().trim().toLowerCase().min(1, 'required'),
+  password: z.string().min(1, 'required'),
 });
 type LoginFormData = z.infer<typeof loginSchema>;
 
@@ -45,36 +45,47 @@ export function LoginPage() {
       onSubmit={handleSubmit(onSubmit)}
       footer={
         <>
-          {t('auth.noAccount')}{' '}
-          <Link to="/register" state={state}>
-            {t('nav.register')}
-          </Link>
+          {/* Support resets passwords until there is a reset page (T-17) */}
+          <Link to="/info/contact">{t('auth.forgot')}</Link>
+          <p>
+            {t('auth.noAccount')}{' '}
+            <Link to="/register" state={state}>
+              {t('auth.registerHere')}
+            </Link>
+          </p>
+          <p className="mt-4 border-t border-line pt-4">
+            {t('auth.loginHelp')} <Link to="/info/contact">{t('info.contact.title')}</Link>
+          </p>
+          {/* Remove together with api/mockAuth.ts */}
+          <p className="mt-2 text-ink-soft">
+            {t('auth.demo', { user: 'user', password: 'user123' })}
+          </p>
         </>
       }
     >
       <Input
         required
-        label={t('auth.email')}
-        type="email"
+        label={t('auth.username')}
+        help={t('auth.usernameHint')}
+        placeholder={t('auth.fill')}
         autoComplete="username"
-        error={errorText(errors.email?.message)}
-        {...register('email')}
+        autoCapitalize="none"
+        error={errorText(errors.username?.message)}
+        {...register('username')}
       />
       <Input
         required
         label={t('auth.password')}
+        help={t('auth.passwordHint')}
+        placeholder={t('auth.fillPassword')}
         type="password"
         autoComplete="current-password"
         error={errorText(errors.password?.message)}
         {...register('password')}
       />
-      <Button type="submit" size="l" block loading={isLoading}>
+      <Button type="submit" size="l" block loading={isLoading} className="font-medium">
         {t('nav.login')}
       </Button>
-      {/* Remove together with api/mockAuth.ts */}
-      <p className="text-center text-sm text-ink-soft">
-        {t('auth.demo', { user: 'user@example.com', password: 'user123' })}
-      </p>
     </AuthPanel>
   );
 }

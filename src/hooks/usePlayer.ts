@@ -4,16 +4,18 @@ import { useAppDispatch, useAppSelector, useCurrentUser } from './redux';
 
 /** Coins, claims and history of the signed-in player. `record` does nothing for visitors. */
 export function usePlayer() {
-  const email = useCurrentUser()?.email;
+  const user = useCurrentUser();
+  // Email first, so accounts that already have coins under it keep them
+  const playerId = user?.email ?? user?.username;
   const dispatch = useAppDispatch();
-  const player = useAppSelector((state) => (email && state.player[email]) || newPlayer);
+  const player = useAppSelector((state) => (playerId && state.player[playerId]) || newPlayer);
   const record = useCallback(
     (event: PlayerEvent) => {
-      if (email) dispatch(playerSlice.actions.record({ ...event, email }));
+      if (playerId) dispatch(playerSlice.actions.record({ ...event, playerId }));
     },
-    [dispatch, email]
+    [dispatch, playerId]
   );
-  return { player, record, email, signedIn: Boolean(email) };
+  return { player, record, playerId, signedIn: Boolean(playerId) };
 }
 
 /** Local date such as 2026-12-27, for things allowed once a day. */

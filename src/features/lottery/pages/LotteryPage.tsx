@@ -40,14 +40,14 @@ function secondsToMidnight() {
 export function LotteryPage() {
   const { t } = useTranslation('site');
   const number = useNumber();
-  const { player, record, email, signedIn } = usePlayer();
+  const { player, record, playerId, signedIn } = usePlayer();
   const [left, setLeft] = useState(secondsToMidnight);
   useEffect(() => {
     const timer = setInterval(() => setLeft(secondsToMidnight()), 1000);
     return () => clearInterval(timer);
   }, []);
   const claim = `ticket:${today()}`;
-  const ticket = signedIn && player.claimed.includes(claim) && ticketNumber(`${email}${claim}`);
+  const ticket = signedIn && player.claimed.includes(claim) && ticketNumber(`${playerId}${claim}`);
   const clock = [
     { unit: 'hours', value: Math.floor(left / 3600) },
     { unit: 'minutes', value: Math.floor(left / 60) % 60 },

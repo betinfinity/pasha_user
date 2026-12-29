@@ -42,7 +42,9 @@ export function ProfilePage() {
           error={errors.name?.message && t(`errors.${errors.name.message}`)}
           {...register('name')}
         />
-        <Input label={t('auth.email')} type="email" value={user.email} readOnly />
+        {user.username && <Input label={t('auth.username')} value={user.username} readOnly />}
+        {user.email && <Input label={t('auth.email')} type="email" value={user.email} readOnly />}
+        {user.mobile && <Input label={t('auth.mobile')} type="tel" value={user.mobile} readOnly />}
         <Button type="submit" className="justify-self-start">
           {t('account.save')}
         </Button>

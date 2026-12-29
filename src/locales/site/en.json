@@ -5,7 +5,7 @@
     "home": "Home",
     "matches": "Matches",
     "games": "Games",
-    "login": "Log in",
+    "login": "Login",
     "register": "Register",
     "logout": "Log out",
     "hello": "Hi, {{name}}",
@@ -134,31 +134,48 @@
     }
   },
   "auth": {
-    "loginTitle": "Log in",
-    "registerTitle": "Register",
-    "registerIntro": "You start with 100 free coins. No payment details needed.",
+    "loginTitle": "Login",
+    "registerTitle": "Create Account",
+    "registerIntro": "Let’s get you registered on the No.1 Cricket Exchange & Betting Platform",
     "email": "Email",
     "password": "Password",
     "passwordHint": "At least 8 characters",
     "show": "Show",
     "hide": "Hide",
-    "adult": "I am 18 or older",
-    "noAccount": "New here?",
-    "haveAccount": "Already have an account?",
+    "noAccount": "Don’t have an account yet?",
     "demo": "Demo account: {{user}} / {{password}}",
     "name": "Name",
-    "nameHint": "2 to 40 characters",
-    "loginIntro": "Welcome!"
+    "loginIntro": "Welcome back!",
+    "username": "Username",
+    "usernameHint": "4 to 15 letters and numbers, without spaces",
+    "confirmPassword": "Confirm Password",
+    "currency": "Currency",
+    "mobile": "Mobile Number",
+    "mobileHint": "Leave out the country code. It follows the currency.",
+    "code": "Verification Code",
+    "newCode": "Get a new code",
+    "referralCode": "Referral Code",
+    "fill": "Fill up here",
+    "fillPassword": "Fill up password here",
+    "fillConfirm": "Confirm the password",
+    "help": "Help",
+    "forgot": "Forgot Password",
+    "registerHere": "Register here",
+    "loginHelp": "If you encounter any issue logging in, please contact our customer service for assistance:",
+    "terms": "By clicking the Register button, I hereby acknowledge that I am above 18 years old and have read and accepted your <terms>terms & conditions</terms>."
   },
   "errors": {
-    "email": "Enter an email like name@example.com.",
-    "passwordRequired": "Enter your password.",
     "passwordShort": "Use at least 8 characters.",
-    "adult": "You must be 18 or older to register.",
-    "badCredentials": "Email or password is wrong. Check both and try again.",
+    "badCredentials": "Username or password is wrong. Check both and try again.",
     "generic": "We couldn't reach the server. Check your connection and try again.",
     "name": "Use 2 to 40 characters.",
-    "emailTaken": "An account with this email already exists. Log in or use another email."
+    "required": "This is a mandatory field",
+    "username": "Use 4 to 15 letters and numbers, without spaces.",
+    "passwordMatch": "The passwords don't match.",
+    "mobile": "Enter a valid mobile number for this currency.",
+    "code": "The code doesn't match. Type the 4 digits shown.",
+    "terms": "You must be over 18 and accept the terms to register.",
+    "usernameTaken": "This username is taken. Log in or choose another."
   },
   "footer": {
     "about": "Free-to-play games. Coins have no cash value and can't be bought or withdrawn.",
@@ -166,7 +183,13 @@
     "explore": "Explore",
     "help": "Help and information",
     "rights": "© {{year}} Babu88. All rights reserved.",
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "ambassadors": "Brand Ambassadors",
+    "sponsorships": "Sponsorships",
+    "payment": "Payment Method",
+    "follow": "Follow Us",
+    "official": "Official",
+    "tagline": "Bangladesh's No.1 - The Biggest and Most Trusted"
   },
   "notFound": {
     "title": "Page not found",
@@ -411,7 +434,7 @@
         },
         {
           "title": "I forgot my password. What now?",
-          "text": "Contact us from the email address on your account."
+          "text": "Contact us and tell us your username."
         }
       ]
     },
@@ -433,7 +456,7 @@
       "items": [
         {
           "title": "Email",
-          "text": "Write from the address on your account and describe the problem. Never send us your password."
+          "text": "Tell us your username and describe the problem. Never send us your password."
         }
       ]
     },

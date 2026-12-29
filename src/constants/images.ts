@@ -9,6 +9,8 @@ const image = (path: string) => `${BASE_URL}/${path}`;
 export const IMAGES = {
   logo: image('logo/logo.svg'),
   logoOnDark: image('logo/logo-on-dark.svg'),
+  /** Round flags for the currency list. */
+  flags: { INR: image('flags/in.svg'), BDT: image('flags/bd.svg') },
   games: {
     superOver: image('games/super-over.svg'),
     topOfOff: image('games/top-of-off.svg'),
