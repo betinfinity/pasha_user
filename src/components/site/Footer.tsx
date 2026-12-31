@@ -19,7 +19,8 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { Logo } from './Logo';
+import { ambassadors, paymentMethods, socials, sponsorships } from '@/constants/footer';
+import { IMAGES } from '@/constants/images';
 import { infoLinks, navLinks } from './navLinks';
 
 const icons: Record<string, LucideIcon> = {
@@ -50,6 +51,8 @@ export function Footer() {
   return (
     <footer className="mt-auto bg-board text-board-ink">
       <div className="wrap pt-8">
+        <People id="ambassadors" title={t('footer.ambassadors')} items={ambassadors} />
+        <People id="sponsorships" title={t('footer.sponsorships')} items={sponsorships} />
         <nav className={row} aria-labelledby="footer-help">
           <h2 id="footer-help" className={heading}>
             {t('footer.help')}
@@ -85,23 +88,63 @@ export function Footer() {
           </ul>
         </nav>
         <div className={`${row} grid items-start gap-6 md:grid-cols-2`}>
+          <div>
+            <h2 className={heading}>{t('footer.payment')}</h2>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-4">
+              {paymentMethods.map(({ name, image }) => (
+                <li key={name}>
+                  <img
+                    src={image}
+                    alt={name}
+                    className="h-6 w-auto opacity-60 brightness-0 invert transition hover:opacity-100"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className={heading}>{t('info.responsible.title')}</h2>
+            <div className="flex flex-wrap items-center gap-3">
+              <img src={IMAGES.footer.adult} alt="18+" className="size-12" />
+              <img src={IMAGES.footer.gamcare} alt="GamCare" className="size-12" />
+              <Link to="/info/responsible" className={`${link} text-sm`}>
+                {t('footer.adult')}
+              </Link>
+            </div>
+          </div>
+        </div>
+        <div className={`${row} grid items-start gap-6 md:grid-cols-2`}>
           <div className="grid justify-items-start gap-2">
-            <Logo onDark />
+            <img src={IMAGES.footer.official} alt="Babu88 Official" className="h-auto w-44" />
+            <p className="text-sm font-medium text-brand">{t('footer.tagline')}</p>
             <p className="text-sm">
               {t('footer.rights', { year: String(new Date().getFullYear()) })}
             </p>
           </div>
           <div>
-            <h2 className={heading}>{t('info.responsible.title')}</h2>
-            <Link to="/info/responsible" className={`${link} flex items-center gap-3 text-sm`}>
-              <span
-                className="grid size-12 shrink-0 place-items-center rounded-full border-[3px] border-board-soft font-bold"
-                aria-hidden="true"
-              >
-                18+
-              </span>
-              {t('footer.adult')}
-            </Link>
+            <h2 className={heading}>{t('footer.follow')}</h2>
+            <ul className="flex flex-wrap gap-3">
+              {socials.map(({ name, image, url }) => {
+                const icon = (
+                  <img
+                    src={image}
+                    alt={name}
+                    className="size-12 grayscale transition hover:grayscale-0"
+                  />
+                );
+                return (
+                  <li key={name}>
+                    {url ? (
+                      <a href={url} target="_blank" rel="noreferrer">
+                        {icon}
+                      </a>
+                    ) : (
+                      icon
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </div>
       </div>
@@ -115,5 +158,33 @@ export function Footer() {
         </div>
       </div>
     </footer>
+  );
+}
+
+interface PeopleProps {
+  id: string;
+  title: string;
+  items: { name: string; years: string; image: string }[];
+}
+
+/** Row of names with a small picture and the years. */
+function People({ id, title, items }: PeopleProps) {
+  return (
+    <section className={row} aria-labelledby={`footer-${id}`}>
+      <h2 id={`footer-${id}`} className={heading}>
+        {title}
+      </h2>
+      <ul className={grid} lang="en">
+        {items.map(({ name, years, image }) => (
+          <li key={name} className="flex items-center gap-2">
+            <img src={image} alt="" loading="lazy" className="size-10 shrink-0 object-contain" />
+            <span className="leading-tight">
+              {name}
+              <span className="block text-xs">{years}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

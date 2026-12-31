@@ -1,29 +1,21 @@
 import { useTranslation } from 'react-i18next';
-import { AuthButtons, Card, ClaimButton, PageHero, Progress } from '@/components/site';
-import { IMAGES } from '@/constants/images';
+import { Card, ClaimButton } from '@/components/site';
 import { getProgress, passLevels } from '@/constants/levels';
 import { useNumber } from '@/hooks/useNumber';
 import { usePlayer } from '@/hooks/usePlayer';
 import { cn } from '@/utils';
+import { PassHero } from '../components/PassHero';
 
 export function PassPage() {
   const { t } = useTranslation('site');
   const number = useNumber();
   const { player, signedIn } = usePlayer();
   const earned = signedIn ? player.earned : 0;
-  const { level, next } = getProgress(passLevels, earned);
+  const { level } = getProgress(passLevels, earned);
   return (
     <>
-      <PageHero title={t('nav.pass')} text={t('pass.intro')} image={IMAGES.offers.pass}>
-        <AuthButtons />
-      </PageHero>
+      <PassHero />
       <div className="wrap section grid gap-6">
-        {signedIn && (
-          <Card>
-            <h2 className="mb-3 text-xl md:text-xl">{t('pass.level', { n: number(level) })}</h2>
-            <Progress label={t('pass.progress')} value={earned} max={next} />
-          </Card>
-        )}
         <h2>{t('pass.levels')}</h2>
         <ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {passLevels.map((l, i) => {

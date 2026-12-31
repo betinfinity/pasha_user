@@ -1,45 +1,106 @@
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { ChevronDown } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { z } from 'zod';
 
-import { Button, Checkbox, Input } from '@/components/site';
+import { Button, Checkbox, Input, Select } from '@/components/site';
+import { IMAGES } from '@/constants/images';
+import { CURRENCIES, DEFAULT_CURRENCY, type CurrencyCode } from '@/constants/wallet';
 import { useAppDispatch } from '@/hooks/redux';
 import { useRegisterMutation } from '../api/authApi';
 import { AuthPanel } from '../components/AuthPanel';
+import { CodeBox, newCode } from '../components/CodeBox';
 import { login } from '../store/authSlice';
 import { getFormError } from '../utils';
 
+const currencies = Object.keys(CURRENCIES) as [CurrencyCode, ...CurrencyCode[]];
+
 // Messages are keys under "errors" in src/locales/site
-const registerSchema = z.object({
-  name: z.string().trim().min(2, 'name').max(40, 'name'),
-  email: z.string().trim().email('email'),
-  password: z.string().min(8, 'passwordShort'),
-  adult: z.boolean().refine(Boolean, 'adult'),
-});
+const registerSchema = z
+  .object({
+    username: z
+      .string()
+      .trim()
+      .min(1, 'required')
+      .regex(/^[a-z0-9]{4,15}$/i, 'username'),
+    password: z.string().min(1, 'required').min(8, 'passwordShort'),
+    confirmPassword: z.string().min(1, 'required'),
+    currency: z.enum(currencies),
+    phone: z.string().trim().min(1, 'required'),
+    code: z.string().trim().min(1, 'required'),
+    referralCode: z.string().trim().max(20, 'tooLong'),
+    adult: z.boolean().refine(Boolean, 'adult'),
+  })
+  .refine((d) => !d.confirmPassword || d.password === d.confirmPassword, {
+    path: ['confirmPassword'],
+    message: 'passwordMatch',
+  })
+  .refine((d) => !d.phone || CURRENCIES[d.currency].phone.test(d.phone), {
+    path: ['phone'],
+    message: 'mobile',
+  });
 type RegisterFormData = z.infer<typeof registerSchema>;
 
 export function RegisterPage() {
-  const { t } = useTranslation('site');
+  const { t, i18n } = useTranslation('site');
   const { state } = useLocation();
+  const [params] = useSearchParams();
+  const referral = params.get('ref') ?? '';
   const dispatch = useAppDispatch();
   const [registerMutation, { isLoading, error }] = useRegisterMutation();
+  const [code, setCode] = useState(newCode);
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    watch,
+    setError,
+    resetField,
+    trigger,
+    formState: { errors, touchedFields },
   } = useForm<RegisterFormData>({
     resolver: zodResolver(registerSchema),
-    defaultValues: { adult: false },
+    mode: 'onTouched',
+    defaultValues: {
+      username: '',
+      password: '',
+      confirmPassword: '',
+      currency: i18n.resolvedLanguage === 'hi' ? 'INR' : DEFAULT_CURRENCY,
+      phone: '',
+      code: '',
+      referralCode: referral,
+      adult: false,
+    },
   });
-  const errorText = (key?: string) => key && t(`errors.${key}`);
+  const { dial, flag } = CURRENCIES[watch('currency')];
+  const field = (name: keyof RegisterFormData) => {
+    const message = errors[name]?.message;
+    return { ...register(name), error: message && t(`errors.${message}`) };
+  };
+  const refreshCode = () => {
+    setCode(newCode());
+    resetField('code');
+  };
 
-  const onSubmit = async ({ name, email, password }: RegisterFormData) => {
+  const onSubmit = async (data: RegisterFormData) => {
     if (isLoading) return;
-    // The form has a show/hide button in place of a second password field
-    const result = await registerMutation({ name, email, password, confirmPassword: password });
+    if (data.code !== code) {
+      refreshCode();
+      setError('code', { message: 'code' }, { shouldFocus: true });
+      return;
+    }
+    const result = await registerMutation({
+      username: data.username,
+      password: data.password,
+      confirmPassword: data.confirmPassword,
+      currency: data.currency,
+      phone: dial + data.phone.replace(/^0/, ''),
+      referralCode: data.referralCode || undefined,
+    });
     if ('data' in result) dispatch(login(result.data.data));
+    else refreshCode();
   };
 
   return (
@@ -47,50 +108,101 @@ export function RegisterPage() {
       title={t('auth.registerTitle')}
       intro={t('auth.registerIntro')}
       wide
-      formError={getFormError(error, 'emailTaken')}
+      banner={IMAGES.pages.register}
+      formError={getFormError(error, 'usernameTaken')}
       onSubmit={handleSubmit(onSubmit)}
       footer={
-        <>
+        <p>
           {t('auth.haveAccount')}{' '}
           <Link to="/login" state={state}>
             {t('nav.login')}
           </Link>
-        </>
+        </p>
       }
     >
       <Input
         required
-        label={t('auth.name')}
-        hint={t('auth.nameHint')}
-        autoComplete="name"
-        error={errorText(errors.name?.message)}
-        {...register('name')}
-      />
-      <Input
-        required
-        label={t('auth.email')}
-        type="email"
-        autoComplete="email"
-        error={errorText(errors.email?.message)}
-        {...register('email')}
+        label={t('profile.username')}
+        help={t('auth.usernameHelp')}
+        placeholder={t('auth.fill')}
+        autoComplete="username"
+        autoCapitalize="none"
+        {...field('username')}
       />
       <Input
         required
         label={t('auth.password')}
-        hint={t('auth.passwordHint')}
+        help={t('auth.passwordHint')}
+        placeholder={t('auth.fillPassword')}
         type="password"
         autoComplete="new-password"
-        error={errorText(errors.password?.message)}
-        {...register('password')}
+        {...field('password')}
       />
-      <Checkbox
-        label={t('auth.adult')}
-        error={errorText(errors.adult?.message)}
-        {...register('adult')}
+      <Input
+        required
+        label={t('auth.confirm')}
+        placeholder={t('auth.fillConfirm')}
+        type="password"
+        autoComplete="new-password"
+        {...field('confirmPassword')}
       />
+      <Select
+        required
+        label={t('profile.currency')}
+        before={<img src={flag} alt="" className="size-6 shrink-0 rounded-full" />}
+        options={currencies.map((value) => ({ value, label: value }))}
+        {...register('currency', {
+          // The number is checked against the country of the currency
+          onChange: () => touchedFields.phone && trigger('phone'),
+        })}
+      />
+      <Input
+        required
+        label={t('auth.mobile')}
+        placeholder={t('auth.fill')}
+        type="tel"
+        inputMode="numeric"
+        autoComplete="tel-national"
+        before={
+          <span className="grid min-h-10 w-20 shrink-0 place-items-center rounded-control border border-line bg-sunk tabular-nums">
+            {dial}
+          </span>
+        }
+        {...field('phone')}
+      />
+      <Input
+        required
+        label={t('auth.code')}
+        inputMode="numeric"
+        autoComplete="off"
+        maxLength={4}
+        after={<CodeBox code={code} onRefresh={refreshCode} />}
+        {...field('code')}
+      />
+      <details className="group border-t border-line pt-3" open={Boolean(referral)}>
+        <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between [&::-webkit-details-marker]:hidden">
+          {t('auth.referral')}
+          <ChevronDown className="size-5 transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <Input
+          label={t('auth.referral')}
+          className="[&>label]:sr-only"
+          placeholder={t('auth.fill')}
+          autoComplete="off"
+          {...field('referralCode')}
+        />
+      </details>
       <Button type="submit" size="l" block loading={isLoading}>
-        {t('nav.register')}
+        {t('auth.submit')}
       </Button>
+      <Checkbox
+        label={
+          <span className="text-sm">
+            {t('auth.adult')} <Link to="/info/terms">{t('info.terms.title')}</Link>
+          </span>
+        }
+        {...field('adult')}
+      />
     </AuthPanel>
   );
 }

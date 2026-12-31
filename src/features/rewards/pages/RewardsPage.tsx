@@ -37,7 +37,7 @@ export function RewardsPage() {
           options={['low', 'high'].map((value) => ({ value, label: t(`rewards.${value}`) }))}
         />
         <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {shown.map(({ id, price }) => {
+          {shown?.map(({ id, price }) => {
             const claim = `reward:${id}`;
             const missing = price - player.coins;
             return (

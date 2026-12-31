@@ -32,8 +32,12 @@ export const IMAGES = {
     refer: image('home/refer.webp'),
     wheel: image('home/wheel.gif'),
   },
-  /** Offer banners, 1080x400, with English text drawn on them. */
+  /** Offer banners, 1080x400, with English text drawn on them. The first four are 627x232 cuts from a screenshot. */
   offers: {
+    bigBash: image('promotions/big-bash.webp'),
+    countdownSpins: image('promotions/countdown-spins.webp'),
+    countdownDraw: image('promotions/countdown-draw.webp'),
+    countdownReferral: image('promotions/countdown-referral.webp'),
     slotsWelcome: image('promotions/slots-welcome.webp'),
     liveWelcome: image('promotions/live-welcome.webp'),
     sportsWelcome: image('promotions/sports-welcome.webp'),
@@ -76,7 +80,37 @@ export const IMAGES = {
     fast: image('icons/fast.svg'),
     fishing: image('icons/fishing.svg'),
   },
+  /** Badge on menu links with tag 'hot'. */
+  hot: image('icons/hot.png'),
+  /** Round flags in the language dialog. */
+  flags: {
+    india: image('flags/india.svg'),
+    bangladesh: image('flags/bangladesh.svg'),
+  },
+  /** Payment logos, transparent. Always show them on a light tile. */
+  payments: {
+    nagad: image('payments/nagad.webp'),
+    nagadSend: image('payments/nagad-send.webp'),
+    nagadPayment: image('payments/nagad-payment.webp'),
+    bkashSend: image('payments/bkash-send.webp'),
+    bkash: image('payments/bkash.webp'),
+    bkashPayment: image('payments/bkash-payment.webp'),
+    upay: image('payments/upay.webp'),
+    usdt: image('payments/usdt.webp'),
+  },
+  referral: {
+    banner: image('referral/banner.webp'),
+    coin: image('referral/coin.webp'),
+  },
+  /** Betting Pass page. Cut from a screenshot. */
+  pass: {
+    background: image('pass/background.webp'),
+    card: image('pass/card.webp'),
+    tiger: image('pass/tiger.webp'),
+    chest: image('pass/chest.webp'),
+  },
   vip: {
+    member: image('vip/member.webp'),
     bronze: image('vip/bronze.svg'),
     silver: image('vip/silver.svg'),
     gold: image('vip/gold.svg'),
@@ -85,7 +119,31 @@ export const IMAGES = {
     platinum: image('vip/platinum.svg'),
     diamond: image('vip/diamond.svg'),
   },
+  /** Logos in the footer. */
+  footer: {
+    official: image('footer/official.png'),
+    adult: image('footer/18-plus.svg'),
+    gamcare: image('footer/gamcare.svg'),
+    facebook: image('footer/facebook.svg'),
+    youtube: image('footer/youtube.svg'),
+    telegram: image('footer/telegram.svg'),
+    paytm: image('footer/paytm.svg'),
+    phonepe: image('footer/phonepe.svg'),
+    upi: image('footer/upi.svg'),
+    bankDeposit: image('footer/bank-deposit.svg'),
+    samiraMahiKhan: image('footer/samira-mahi-khan.png'),
+    apuBiswas: image('footer/apu-biswas.png'),
+    vegasVikings: image('footer/vegas-vikings.png'),
+    sudurpaschimRoyals: image('footer/sudurpaschim-royals.png'),
+    teluguWarriors: image('footer/telugu-warriors.png'),
+    colomboStrikers: image('footer/colombo-strikers.png'),
+    grandCaymanJaguars: image('footer/grand-cayman-jaguars.png'),
+    montrealTigers: image('footer/montreal-tigers.png'),
+    dambullaAura: image('footer/dambulla-aura.png'),
+    northernWarriors: image('footer/northern-warriors.png'),
+  },
   pages: {
+    register: image('pages/register.webp'),
     gift: image('pages/gift.svg'),
     ticket: image('pages/ticket.svg'),
     crown: image('pages/crown.svg'),

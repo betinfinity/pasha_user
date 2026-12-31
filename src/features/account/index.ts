@@ -1,5 +1,10 @@
 export { AccountLayout } from './components/AccountLayout';
-export { ProfilePage } from './pages/ProfilePage';
+export { MemberFrame } from './components/MemberFrame';
+export { BankPage } from './pages/BankPage';
+export { DepositPage } from './pages/DepositPage';
 export { HistoryPage } from './pages/HistoryPage';
 export { InboxPage } from './pages/InboxPage';
+export { PasswordPage } from './pages/PasswordPage';
+export { ProfilePage } from './pages/ProfilePage';
 export { VoucherPage } from './pages/VoucherPage';
+export { WithdrawalPage } from './pages/WithdrawalPage';

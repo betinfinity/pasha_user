@@ -1,46 +1,121 @@
-import type { PictureLinkProps } from '@/components/site';
 import { IMAGES } from '@/constants/images';
 
-export const promotionTypes = ['all', 'new', 'daily', 'members'] as const;
-export type PromotionType = (typeof promotionTypes)[number];
-interface Promotion {
+export const promotionCategories = [
+  'all',
+  'cricket',
+  'fast',
+  'sports',
+  'live',
+  'slots',
+  'table',
+  'vip',
+  'crash',
+  'tournament',
+] as const;
+export type PromotionCategory = (typeof promotionCategories)[number];
+
+export interface Promotion {
+  /** Text key under "promotions.items" in the locale files. */
   id: string;
-  type: Exclude<PromotionType, 'all'>;
   image: string;
-  /** Page the button opens. Without it, the card shows a claim button for the daily coins. */
-  to?: string;
+  /** Show the whole picture on a dark background instead of filling the banner. */
+  contain?: boolean;
+  /** Tabs that list it, besides All. SAMPLE: worked out from the title, not given by the owner. */
+  categories: Exclude<PromotionCategory, 'all'>[];
+  /** Yellow button. Without `to`, there is nothing to open yet (T-15) and it says so. */
+  action?: { label: 'claim' | 'apply'; to?: string };
 }
 
-// `id` is the text key under "promotions" in the locale files.
-export const promotions: Promotion[] = [
-  { id: 'daily', type: 'daily', image: IMAGES.promotions.daily },
-  { id: 'wheel', type: 'daily', image: IMAGES.promotions.wheel, to: '/wheel' },
-  { id: 'ticket', type: 'daily', image: IMAGES.promotions.ticket, to: '/lottery' },
-  { id: 'welcome', type: 'new', image: IMAGES.promotions.welcome, to: '/register' },
-  { id: 'friends', type: 'members', image: IMAGES.promotions.friends, to: '/referral' },
-  { id: 'pass', type: 'members', image: IMAGES.promotions.pass, to: '/pass' },
-];
-export const DAILY_COINS = 20;
+const { offers, gameBanners, home, pages } = IMAGES;
+const DEPOSIT = '/account/deposit';
 
-const offer = (id: keyof typeof IMAGES.offers, alt: string, to: string): PictureLinkProps => ({
-  image: IMAGES.offers[id],
-  alt,
-  to,
-});
-/** Offer banners. The amounts are drawn on the pictures; nothing in the app pays them out yet (T-15, T-17). */
-export const offers = [
-  offer('slotsWelcome', 'Welcome bonus: 100% slots', '/games/slots'),
-  offer('liveWelcome', 'Welcome bonus: 100% live casino', '/games/live'),
-  offer('sportsWelcome', 'Welcome bonus: 100% sports', '/matches'),
-  offer('crashWelcome', 'Welcome bonus: 50% crash', '/games/crash'),
-  offer('weekly', '20% weekly bonus. Get up to ₹5,000', '/games'),
-  offer('reload', '5% unlimited reload bonus', '/games'),
-  offer('slotsCashback', 'Weekly cashback: 18.88% slots', '/games/slots'),
-  offer('liveCashback', 'Weekly cashback: 8.88% live casino', '/games/live'),
-  offer('crashCashback', 'Weekly cashback: 10.88% crash and fast games', '/games/crash'),
-  offer('birthday', '₹4,288 birthday bonus', '/vip'),
-  offer('refer', 'Earn ₹600: refer a friend', '/referral'),
-  offer('pass', 'Exclusive Betting Pass', '/pass'),
-  offer('commission', '40% commission starts here', '/affiliate'),
-  offer('usdt', 'Play now with USDT. 5% daily bonus offer', '/games'),
+/**
+ * SAMPLE offers from the owner's screenshot. Nothing pays them out yet.
+ * Where our banner shows another amount than the text, a picture without words is used instead.
+ */
+export const promotions: Promotion[] = [
+  { id: 'bigBash', image: offers.bigBash, categories: ['cricket', 'tournament'] },
+  { id: 'spins88', image: offers.countdownSpins, categories: ['slots'] },
+  { id: 'luckyDraw', image: offers.countdownDraw, categories: ['tournament'] },
+  { id: 'referralBoost', image: offers.countdownReferral, categories: [] },
+  { id: 'usdt', image: offers.usdt, categories: [] },
+  { id: 'lottery', image: IMAGES.promotions.ticket, categories: [] },
+  {
+    id: 'vipDeposit',
+    image: pages.crown,
+    contain: true,
+    categories: ['vip'],
+    action: { label: 'apply', to: DEPOSIT },
+  },
+  {
+    id: 'slotsCashback',
+    image: offers.slotsCashback,
+    categories: ['slots'],
+    action: { label: 'claim' },
+  },
+  {
+    id: 'fishingCashback',
+    image: gameBanners.fishing,
+    categories: [],
+    action: { label: 'claim' },
+  },
+  {
+    id: 'liveCashback',
+    image: offers.liveCashback,
+    categories: ['live'],
+    action: { label: 'claim' },
+  },
+  {
+    id: 'crashCashback',
+    image: gameBanners.fast,
+    categories: ['crash', 'fast'],
+    action: { label: 'claim' },
+  },
+  {
+    id: 'crashFirst',
+    image: offers.crashWelcome,
+    categories: ['crash', 'fast'],
+    action: { label: 'claim', to: DEPOSIT },
+  },
+  {
+    id: 'liveFirst',
+    image: gameBanners.live,
+    categories: ['live'],
+    action: { label: 'claim', to: DEPOSIT },
+  },
+  {
+    id: 'sportsFirst',
+    image: offers.sportsWelcome,
+    categories: ['sports', 'cricket'],
+    action: { label: 'claim', to: DEPOSIT },
+  },
+  {
+    id: 'unlimited',
+    image: offers.reload,
+    categories: ['slots', 'live', 'crash'],
+    action: { label: 'apply', to: DEPOSIT },
+  },
+  { id: 'weekly', image: offers.weekly, categories: ['slots', 'live', 'crash'] },
+  {
+    id: 'jiliSpins',
+    image: gameBanners.slots,
+    categories: ['slots'],
+    action: { label: 'claim', to: DEPOSIT },
+  },
+  { id: 'jiliJackpot', image: gameBanners.slots, categories: ['slots'] },
+  { id: 'vip', image: pages.crown, contain: true, categories: ['vip'] },
+  { id: 'refer', image: home.refer, categories: [] },
+  {
+    id: 'store',
+    image: pages.gift,
+    contain: true,
+    categories: [],
+    action: { label: 'claim', to: '/rewards' },
+  },
+  { id: 'pass', image: offers.pass, categories: [], action: { label: 'apply', to: '/pass' } },
+  { id: 'birthday', image: pages.gift, contain: true, categories: [] },
+  { id: 'affiliate', image: offers.commission, categories: [] },
 ];
+
+/** Free coins a signed-in player can collect once a day. */
+export const DAILY_COINS = 20;

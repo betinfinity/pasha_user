@@ -4,9 +4,10 @@ import { useTranslation } from 'react-i18next';
 import { NavLink, useLocation } from 'react-router-dom';
 import { useAppDispatch, useIsAuthenticated } from '@/hooks/redux';
 import { clearAuth } from '@/store';
-import { Badge } from './Badge';
+import { BalancePill } from './BalancePill';
 import { Button } from './Button';
 import { Logo } from './Logo';
+import { NavTag } from './NavTag';
 import { infoLinks, navLinks } from './navLinks';
 
 const item =
@@ -50,11 +51,16 @@ export function MenuDrawer() {
             <X className="size-6" aria-hidden="true" />
           </button>
         </div>
+        {isAuthenticated && (
+          <div className="px-4 pb-3">
+            <BalancePill />
+          </div>
+        )}
         <nav aria-label={t('nav.label')}>
           {navLinks.map(({ key: name, to, tag }) => (
             <NavLink key={name} to={to} end className={item}>
               {t(`nav.${name}`)}
-              {tag && <Badge tone={tag}>{t(`nav.${tag}`)}</Badge>}
+              {tag && <NavTag tag={tag} />}
             </NavLink>
           ))}
           <div className="my-2 border-t border-line" />

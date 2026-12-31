@@ -12,6 +12,8 @@ interface AuthPanelProps {
   formError?: string;
   /** More room around longer forms. */
   wide?: boolean;
+  /** Picture across the top of the card. */
+  banner?: string;
   onSubmit: FormEventHandler<HTMLFormElement>;
   footer: ReactNode;
   children: ReactNode;
@@ -23,6 +25,7 @@ export function AuthPanel({
   intro,
   formError,
   wide,
+  banner,
   onSubmit,
   footer,
   children,
@@ -39,26 +42,27 @@ export function AuthPanel({
       <p className="mt-6 px-4 md:mt-1">{intro}</p>
       <Card
         className={cn(
-          'mx-auto w-full rounded-none px-8 py-6 text-left md:mt-5 md:px-11 md:py-8',
-          wide ? 'max-w-[39.5rem]' : 'max-w-[26.5rem]'
+          'mx-auto mt-5 w-full overflow-hidden p-0 max-md:rounded-none text-left',
+          wide ? 'md:w-[clamp(39.5rem,50vw,80rem)]' : 'md:w-[clamp(28rem,33vw,53rem)]'
         )}
       >
-        <form noValidate onSubmit={onSubmit} className="mx-auto grid max-w-[23rem] gap-5">
-          <div role="alert" className="empty:hidden">
-            {formError && (
-              <p
-                className="rounded-control border border-error p-3 font-medium text-error"
-                data-form-error
-              >
-                {t(`errors.${formError}`)}
-              </p>
-            )}
-          </div>
-          {children}
-        </form>
-        <p className="mx-auto mt-5 max-w-[23rem] border-t border-line pt-5 text-center text-sm">
-          {footer}
-        </p>
+        {banner && <img src={banner} alt="" className="h-auto w-full" />}
+        <div className={cn('px-5 py-6 md:py-8', wide ? 'md:px-[18.5%]' : 'md:px-11')}>
+          <form noValidate onSubmit={onSubmit} className="grid gap-5">
+            <div role="alert" className="empty:hidden">
+              {formError && (
+                <p
+                  className="rounded-control border border-error p-3 font-medium text-error"
+                  data-form-error
+                >
+                  {t(`errors.${formError}`)}
+                </p>
+              )}
+            </div>
+            {children}
+          </form>
+          <div className="mt-5 grid gap-2 text-center text-sm">{footer}</div>
+        </div>
       </Card>
     </div>
   );

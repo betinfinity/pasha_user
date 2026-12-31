@@ -46,7 +46,7 @@
     --s7: 3rem;
     --r-control: 10px;
     --r-panel: 12px;
-    --width: clamp(64rem, 77vw, 100rem);
+    --width: clamp(64rem, 77vw, 121rem);
   }
   .dark {
     color-scheme: dark;

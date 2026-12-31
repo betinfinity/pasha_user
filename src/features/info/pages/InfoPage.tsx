@@ -16,7 +16,7 @@ export function InfoPage() {
     text: string;
   }[];
   return (
-    <div className="wrap section grid items-start gap-4 md:grid-cols-[15rem_1fr] md:gap-6">
+    <div className="wrap section grid items-start gap-4 md:grid-cols-sidebar md:gap-6">
       <Card className="overflow-hidden p-0">
         <nav aria-label={t('footer.help')} className="flex flex-wrap md:grid">
           {infoLinks.map((name) => (

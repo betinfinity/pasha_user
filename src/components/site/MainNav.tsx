@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { cn } from '@/utils';
-import { Badge } from './Badge';
 import { navLinks } from './navLinks';
+import { NavTag } from './NavTag';
 
 /** Dark menu bar for wide screens. Links with a `panel` open a picture popup below the header. */
 export function MainNav() {
@@ -20,8 +20,9 @@ export function MainNav() {
 
   return (
     // The nav must not be positioned: the popup is placed against the sticky header instead.
-    <nav className="hidden overflow-x-auto bg-board xl:block" aria-label={t('nav.label')}>
-      <ul className="flex px-3 2xl:px-8">
+    // The space at the top lets the badges stick out above the bar without being cut off.
+    <nav className="-mt-4 hidden overflow-x-auto pt-4 xl:block" aria-label={t('nav.label')}>
+      <ul className="flex w-max min-w-full bg-board px-3 2xl:justify-center">
         {navLinks
           .filter((l) => l.inBar !== false)
           .map(({ key, to, tag, panel }) => (
@@ -37,14 +38,14 @@ export function MainNav() {
                 to={to}
                 end
                 className={cn(
-                  'relative flex min-h-[3.75rem] items-center whitespace-nowrap px-2.5 text-sm font-medium text-board-ink no-underline hover:bg-brand/25 hover:text-brand after:absolute after:inset-x-2 after:bottom-2 after:h-1 aria-[current=page]:text-brand aria-[current=page]:after:bg-brand 2xl:px-4',
+                  'relative flex min-h-[3.75rem] items-center whitespace-nowrap px-2.5 text-sm font-medium text-board-ink no-underline hover:bg-brand/25 hover:text-brand after:absolute after:inset-x-2 after:bottom-2 after:h-1 aria-[current=page]:text-brand aria-[current=page]:after:bg-brand 2xl:px-3.5 2xl:text-base',
                   open === key && 'bg-brand/25 text-brand'
                 )}
               >
                 {t(`nav.${key}`)}
                 {tag && (
-                  <span className="absolute right-0 top-0 origin-top-right scale-75">
-                    <Badge tone={tag}>{t(`nav.${tag}`)}</Badge>
+                  <span className="absolute -right-1 -top-3.5 2xl:-right-2">
+                    <NavTag tag={tag} />
                   </span>
                 )}
               </NavLink>

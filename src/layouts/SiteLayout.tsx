@@ -8,6 +8,7 @@ import { FloatingLinks } from '@/components/site/FloatingLinks';
 import { Footer } from '@/components/site/Footer';
 import { Header } from '@/components/site/Header';
 import { MobileNav } from '@/components/site/MobileNav';
+import { PreviewSwitch } from '@/features/auth';
 
 /** Frame for the every page. */
 export function SiteLayout() {
@@ -33,6 +34,7 @@ export function SiteLayout() {
       </main>
       <Footer />
       <FloatingLinks />
+      <PreviewSwitch />
       <MobileNav />
     </div>
   );

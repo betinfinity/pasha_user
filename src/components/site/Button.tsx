@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 import { cn } from '@/utils';
 
 const buttonStyles = cva(
-  'inline-flex items-center justify-center gap-2 text-center font-bold leading-tight no-underline transition-colors aria-disabled:cursor-progress aria-disabled:opacity-75',
+  'inline-flex items-center justify-center gap-2 text-center font-bold leading-tight no-underline transition-colors aria-disabled:cursor-progress aria-disabled:opacity-75 disabled:cursor-not-allowed disabled:bg-line disabled:text-ink-soft',
   {
     variants: {
       variant: {

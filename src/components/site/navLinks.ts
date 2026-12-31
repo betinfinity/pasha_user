@@ -46,6 +46,7 @@ export const navLinks: NavItem[] = [
   ...gameCategories.map(({ id }) => ({
     key: id,
     to: `/games/${id}`,
+    tag: id === 'fast' ? ('new' as const) : undefined,
     panel: gameTiles(
       `/games/${id}`,
       games.filter((g) => g.category === id)
@@ -55,7 +56,7 @@ export const navLinks: NavItem[] = [
   { key: 'promotions', to: '/promotions' },
   { key: 'pass', to: '/pass', tag: 'hot' },
   { key: 'referral', to: '/referral', tag: 'hot' },
-  { key: 'vip', to: '/vip', panel: tiles(IMAGES.vip, 'vip') },
+  { key: 'vip', to: '/vip', tag: 'new', panel: tiles(IMAGES.vip, 'vip') },
   { key: 'affiliate', to: '/affiliate' },
   {
     key: 'rewards',

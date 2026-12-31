@@ -7,6 +7,9 @@
   color: rgb(var(--ink));
   overflow: hidden auto;
 }
+.modal-wide {
+  width: min(100% - 2rem, 40rem);
+}
 .modal::backdrop {
   background: rgb(0 0 0 / 0.7);
 }

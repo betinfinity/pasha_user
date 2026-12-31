@@ -1,5 +1,18 @@
 import { User, UserRole, LoginCredentials, RegisterData, AuthTokens, ApiResponse } from '@/types';
 
+/** Player shown by the After-login view switch. Also logs in with the password below. */
+const demoUser: User = {
+  id: '2',
+  name: 'Regular User',
+  username: 'testplayer1',
+  phone: '+8801700000000', // made up
+  email: 'user@example.com',
+  role: UserRole.USER,
+  isActive: true,
+  createdAt: '2024-01-01T00:00:00Z',
+  updatedAt: '2024-01-01T00:00:00Z',
+};
+
 // Mock users database
 const mockUsers: User[] = [
   {
@@ -11,21 +24,19 @@ const mockUsers: User[] = [
     createdAt: '2024-01-01T00:00:00Z',
     updatedAt: '2024-01-01T00:00:00Z',
   },
-  {
-    id: '2',
-    name: 'Regular User',
-    email: 'user@example.com',
-    role: UserRole.USER,
-    isActive: true,
-    createdAt: '2024-01-01T00:00:00Z',
-    updatedAt: '2024-01-01T00:00:00Z',
-  },
+  demoUser,
 ];
 
-// Mock passwords (in real app, these would be hashed)
+// Passwords by user id (in real app, these would be hashed)
 const mockPasswords: Record<string, string> = {
-  'admin@example.com': 'admin123',
-  'user@example.com': 'user123',
+  '1': 'admin123',
+  '2': 'user123',
+};
+
+/** Usernames ignore upper and lower case. An email works too. */
+const findUser = (name: string) => {
+  const wanted = name.toLowerCase();
+  return mockUsers.find((u) => [u.username, u.email].some((v) => v?.toLowerCase() === wanted));
 };
 
 // Generate mock JWT token
@@ -54,6 +65,15 @@ function generateRefreshToken(user: User): string {
   return `refresh.${btoa(JSON.stringify(payload))}.signature`;
 }
 
+/** Session of the demo player, without a login form. */
+export const demoSession = (): { user: User; tokens: AuthTokens } => ({
+  user: demoUser,
+  tokens: {
+    accessToken: generateMockToken(demoUser),
+    refreshToken: generateRefreshToken(demoUser),
+  },
+});
+
 // Simulate network delay
 const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -63,16 +83,15 @@ export const mockAuthService = {
   ): Promise<ApiResponse<{ user: User; tokens: AuthTokens }>> {
     await delay(800); // Simulate network delay
 
-    const user = mockUsers.find((u) => u.email === credentials.email);
-    const expectedPassword = mockPasswords[credentials.email];
+    const user = findUser(credentials.username);
 
-    if (!user || credentials.password !== expectedPassword) {
+    if (!user || credentials.password !== mockPasswords[user.id]) {
       throw {
         response: {
           status: 401,
           data: {
             success: false,
-            message: 'Invalid email or password',
+            message: 'Invalid username or password',
             data: null,
           },
         },
@@ -108,14 +127,14 @@ export const mockAuthService = {
     await delay(1000);
 
     // Check if user already exists
-    const existingUser = mockUsers.find((u) => u.email === userData.email);
+    const existingUser = findUser(userData.username);
     if (existingUser) {
       throw {
         response: {
           status: 400,
           data: {
             success: false,
-            message: 'User with this email already exists',
+            message: 'User with this username already exists',
             data: null,
           },
         },
@@ -139,8 +158,11 @@ export const mockAuthService = {
     // Create new user
     const newUser: User = {
       id: (mockUsers.length + 1).toString(),
-      name: userData.name,
-      email: userData.email,
+      name: userData.username,
+      username: userData.username,
+      email: '',
+      phone: userData.phone,
+      currency: userData.currency,
       role: UserRole.USER,
       isActive: true,
       createdAt: new Date().toISOString(),
@@ -148,7 +170,7 @@ export const mockAuthService = {
     };
 
     mockUsers.push(newUser);
-    mockPasswords[userData.email] = userData.password;
+    mockPasswords[newUser.id] = userData.password;
 
     const tokens: AuthTokens = {
       accessToken: generateMockToken(newUser),

@@ -76,12 +76,6 @@ public/images/rewards/team-shirt.svg,IMAGES.rewards.teamShirt,Menu tile,All page
 public/images/pages/crown.svg,IMAGES.pages.crown,Page art,VIP (/vip),VipPage > PageHero,src/features/vip/pages/VipPage.tsx,"Dark band at the top, right side",Both,"1280x800, transparent",Whole image
 public/images/pages/gift.svg,IMAGES.pages.gift,Page art,Rewards (/rewards),RewardsPage > PageHero,src/features/rewards/pages/RewardsPage.tsx,"Dark band at the top, right side",Both,"1280x800, transparent",Whole image
 public/images/pages/ticket.svg,IMAGES.pages.ticket,Page art,Lottery (/lottery),LotteryPage,src/features/lottery/pages/LotteryPage.tsx,Today's ticket,Both,"1280x800, transparent",Whole image
-public/images/promotions/daily.svg,IMAGES.promotions.daily,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""Daily coins"" card",Both,1600x800 (2:1),Cropped to 2:1
-public/images/promotions/wheel.svg,IMAGES.promotions.wheel,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""Daily wheel"" card",Both,1600x800 (2:1),Cropped to 2:1
-public/images/promotions/ticket.svg,IMAGES.promotions.ticket,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""Free lottery ticket"" card",Both,1600x800 (2:1),Cropped to 2:1
-public/images/promotions/welcome.svg,IMAGES.promotions.welcome,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""100 coins to start"" card",Both,1600x800 (2:1),Cropped to 2:1
-public/images/promotions/friends.svg,IMAGES.promotions.friends,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""Play with friends"" card",Both,1600x800 (2:1),Cropped to 2:1
-public/images/promotions/pass.svg,IMAGES.promotions.pass,Promo card,Promotions (/promotions),PromotionsPage,src/features/promotions/data/promotions.ts,"""Cricket Pass bonuses"" card",Both,1600x800 (2:1),Cropped to 2:1
 public/images/home/galle-gallants.webp,IMAGES.home.galleGallants,Banner,Home (/),BannerSlider > PictureLink,src/features/home/data/banners.ts,Top slider,Both,1920x380,Whole image
 public/images/home/super-ace-1000.webp,IMAGES.home.superAce,Banner,Home (/),BannerSlider > PictureLink,src/features/home/data/banners.ts,Top slider,Both,1920x380,Whole image
 public/images/home/betting-pass.webp,IMAGES.home.pass,Banner,Home (/),BannerSlider > PictureLink,src/features/home/data/banners.ts,Top slider,Both,1920x380,Whole image
@@ -92,22 +86,7 @@ public/images/home/register.webp,IMAGES.home.register,Banner,Home (/),JoinSteps,
 public/images/home/betting-pass-card.webp,IMAGES.home.passCard,Banner,Home (/),PromoCards,src/features/home/components/PromoCards.tsx,Right promo card,Both,1400x560,Whole image
 public/images/home/refer.webp,IMAGES.home.refer,Banner,Home (/),PromoCards,src/features/home/components/PromoCards.tsx,Background of left promo card,Both,1920x540,Cropped to fill
 public/images/home/wheel.gif,IMAGES.home.wheel,Banner,Home (/),HotGames > GameCard,src/features/home/components/HotGames.tsx,"Hot games grid, Daily wheel",Both,GIF,Whole image
-public/images/promotions/slots-welcome.webp,IMAGES.offers.slotsWelcome,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/live-welcome.webp,IMAGES.offers.liveWelcome,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/sports-welcome.webp,IMAGES.offers.sportsWelcome,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/crash-welcome.webp,IMAGES.offers.crashWelcome,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/weekly-bonus.webp,IMAGES.offers.weekly,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/reload-bonus.webp,IMAGES.offers.reload,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/slots-cashback.webp,IMAGES.offers.slotsCashback,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/live-cashback.webp,IMAGES.offers.liveCashback,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/crash-cashback.webp,IMAGES.offers.crashCashback,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/birthday-bonus.webp,IMAGES.offers.birthday,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/refer-a-friend.webp,IMAGES.offers.refer,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/betting-pass.webp,IMAGES.offers.pass,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/commission.webp,IMAGES.offers.commission,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
-public/images/promotions/usdt-bonus.webp,IMAGES.offers.usdt,Banner,Promotions (/promotions),PictureLink,src/features/promotions/data/promotions.ts,Bonus offers,Both,1080x400,Whole image
 public/images/promotions/refer-a-friend.webp,IMAGES.offers.refer,Page art,Refer a friend (/referral),ReferralPage > PageHero,src/features/referral/pages/ReferralPage.tsx,"Dark band at the top, right side",Both,1080x400,Whole image
-public/images/promotions/betting-pass.webp,IMAGES.offers.pass,Page art,Cricket Pass (/pass),PassPage > PageHero,src/features/pass/pages/PassPage.tsx,"Dark band at the top, right side",Both,1080x400,Whole image
 public/images/promotions/commission.webp,IMAGES.offers.commission,Page art,Affiliate (/affiliate),AffiliatePage > PageHero,src/features/affiliate/pages/AffiliatePage.tsx,"Dark band at the top, right side",Both,1080x400,Whole image
 public/images/banners/slots.webp,IMAGES.gameBanners.slots,Banner,Games (/games/slots),GameBrowser,src/constants/games.ts,"Page banner, full width",Both,1920x400,Cropped from the left
 public/images/banners/live.webp,IMAGES.gameBanners.live,Banner,Games (/games/live),GameBrowser,src/constants/games.ts,"Page banner, full width",Both,1920x400,Cropped from the left
@@ -359,3 +338,66 @@ public/images/games/fishing/dinosaur-tycoon.webp,Dinosaur Tycoon,Game card,"Game
 public/images/games/fishing/dragon-fortune.webp,Dragon Fortune,Game card,"Games (/games, /games/fishing)",GameGrid > GameCard,src/constants/providerGames.ts,Game list and details window; menu popup for the first 12; home page if hot,Both,600x400 or square,Whole image; cropped to 4:5 in popup
 public/images/games/fishing/boom-legend.webp,Boom Legend,Game card,"Games (/games, /games/fishing)",GameGrid > GameCard,src/constants/providerGames.ts,Game list and details window; menu popup for the first 12; home page if hot,Both,600x400 or square,Whole image; cropped to 4:5 in popup
 public/images/games/fishing/ocean-king-jackpot.webp,Ocean King Jackpot,Game card,"Games (/games, /games/fishing)",GameGrid > GameCard,src/constants/providerGames.ts,Game list and details window; menu popup for the first 12; home page if hot,Both,600x400 or square,Whole image; cropped to 4:5 in popup
+public/images/icons/hot.png,IMAGES.hot,Icon,All pages,NavTag,src/components/site/navLinks.ts,Badge on menu links with tag hot,Both,49x39 PNG,Whole image
+public/images/payments/nagad.webp,IMAGES.payments.nagad,Logo,"Deposit, Withdrawal",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/nagad-send.webp,IMAGES.payments.nagadSend,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/nagad-payment.webp,IMAGES.payments.nagadPayment,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/bkash-send.webp,IMAGES.payments.bkashSend,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/bkash.webp,IMAGES.payments.bkash,Logo,"Deposit, Withdrawal",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/bkash-payment.webp,IMAGES.payments.bkashPayment,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/upay.webp,IMAGES.payments.upay,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/payments/usdt.webp,IMAGES.payments.usdt,Logo,"Deposit",ChoiceGroup,src/features/account/data/payments.ts,Payment option tile,Both,"122x76, transparent",Whole image on a light tile
+public/images/referral/banner.webp,IMAGES.referral.banner,Page art,Referral (/referral) signed in,ReferralBanner,src/features/referral/components/ReferralBanner.tsx,"Yellow banner, right side",Both,"682x241, transparent",Whole height; faded on phones
+public/images/referral/coin.webp,IMAGES.referral.coin,Page art,Referral (/referral) signed in,ReferralBanner,src/features/referral/components/ReferralBanner.tsx,Coins around the banner,Desktop,"72x72, transparent",Whole image
+public/images/promotions/big-bash.webp,IMAGES.offers.bigBash,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Big Bash League 2027 — Bet & Get 100 Free Spins"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/countdown-spins.webp,IMAGES.offers.countdownSpins,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Countdown to 2027 - 88 Free Spin Offer"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/countdown-draw.webp,IMAGES.offers.countdownDraw,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Countdown to 2027 - New Year Mega Lucky Draw"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/countdown-referral.webp,IMAGES.offers.countdownReferral,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Countdown to 2027 - Referral Boost"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/usdt-bonus.webp,IMAGES.offers.usdt,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Deposit with USDT - 5% Auto Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/ticket.svg,IMAGES.promotions.ticket,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Free 4D Lottery | Win ৳10,000 Daily"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/pages/crown.svg,IMAGES.pages.crown,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Instant 5.00% Deposit Bonus"" card and modal",Both,1080x400,Whole image
+public/images/promotions/slots-cashback.webp,IMAGES.offers.slotsCashback,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""18.88% Slots Weekly Cashback"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/banners/fishing.webp,IMAGES.gameBanners.fishing,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""8.88% Fishing Games Weekly Cashback"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/live-cashback.webp,IMAGES.offers.liveCashback,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""8.88% Live Casino Weekly Cashback"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/banners/fast.webp,IMAGES.gameBanners.fast,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""12.88% Crash & Fast Games Weekly Cashback"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/crash-welcome.webp,IMAGES.offers.crashWelcome,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""50% Crash & Fast Games First Deposit Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/banners/live.webp,IMAGES.gameBanners.live,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""50% Live Casino First Deposit Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/sports-welcome.webp,IMAGES.offers.sportsWelcome,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""100% Sports First Deposit Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/reload-bonus.webp,IMAGES.offers.reload,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Unlimited 5% Deposit Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/promotions/weekly-bonus.webp,IMAGES.offers.weekly,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""20% Weekly Reload Bonus"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/banners/slots.webp,IMAGES.gameBanners.slots,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""Deposit & Claim JILI Free Spins"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/banners/slots.webp,IMAGES.gameBanners.slots,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""JILI Jackpot Moments – Share & Spin!"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/pages/crown.svg,IMAGES.pages.crown,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 NO.1 VIP Premium Membership"" card and modal",Both,1080x400,Whole image
+public/images/home/refer.webp,IMAGES.home.refer,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 Refer and Earn Forever"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/pages/gift.svg,IMAGES.pages.gift,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 Reward Store is here!"" card and modal",Both,1080x400,Whole image
+public/images/promotions/betting-pass.webp,IMAGES.offers.pass,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 Betting Pass"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/pages/gift.svg,IMAGES.pages.gift,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 Birthday Bonus"" card and modal",Both,1080x400,Whole image
+public/images/promotions/commission.webp,IMAGES.offers.commission,Banner,Promotions (/promotions),PromotionBanner,src/features/promotions/data/promotions.ts,"""BABU88 Agent Affiliate Program"" card and modal",Both,1080x400,Cropped to 27:10
+public/images/pass/background.webp,IMAGES.pass.background,Page art,Betting Pass (/pass),PassHero,src/features/pass/components/PassHero.tsx,Band at the top,Both,1920x550,Cropped to fill
+public/images/pass/card.webp,IMAGES.pass.card,Page art,Betting Pass (/pass),PassHero,src/features/pass/components/PassHero.tsx,Behind the introduction,Both,929x320,Cropped to fill
+public/images/pass/tiger.webp,IMAGES.pass.tiger,Page art,Betting Pass (/pass),PassHero,src/features/pass/components/PassHero.tsx,"Left, from 1800px wide",Both,"280x350, transparent",Whole image
+public/images/pass/chest.webp,IMAGES.pass.chest,Page art,Betting Pass (/pass),PassHero,src/features/pass/components/PassHero.tsx,"Right, from 1800px wide",Both,"128x135, transparent",Whole image
+public/images/vip/member.webp,IMAGES.vip.member,Badge,Account pages,AccountSidebar,src/features/account/components/AccountSidebar.tsx,Player without a VIP tier,Both,"44x46, transparent",Whole image
+public/images/flags/india.svg,IMAGES.flags.india,Icon,All pages,LanguageSwitcher,src/components/site/LanguageSwitcher.tsx,Language button and dialog,Both,48x48 SVG,Whole image
+public/images/flags/bangladesh.svg,IMAGES.flags.bangladesh,Icon,All pages,LanguageSwitcher,src/components/site/LanguageSwitcher.tsx,Language button and dialog,Both,48x48 SVG,Whole image
+public/images/footer/official.png,IMAGES.footer.official,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/18-plus.svg,IMAGES.footer.adult,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/gamcare.svg,IMAGES.footer.gamcare,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/facebook.svg,IMAGES.footer.facebook,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/youtube.svg,IMAGES.footer.youtube,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/telegram.svg,IMAGES.footer.telegram,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/paytm.svg,IMAGES.footer.paytm,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/phonepe.svg,IMAGES.footer.phonepe,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/upi.svg,IMAGES.footer.upi,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/bank-deposit.svg,IMAGES.footer.bankDeposit,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/samira-mahi-khan.png,IMAGES.footer.samiraMahiKhan,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/apu-biswas.png,IMAGES.footer.apuBiswas,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/vegas-vikings.png,IMAGES.footer.vegasVikings,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/sudurpaschim-royals.png,IMAGES.footer.sudurpaschimRoyals,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/telugu-warriors.png,IMAGES.footer.teluguWarriors,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/colombo-strikers.png,IMAGES.footer.colomboStrikers,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/grand-cayman-jaguars.png,IMAGES.footer.grandCaymanJaguars,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/montreal-tigers.png,IMAGES.footer.montrealTigers,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/dambulla-aura.png,IMAGES.footer.dambullaAura,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/footer/northern-warriors.png,IMAGES.footer.northernWarriors,Logo,All pages,Footer,src/constants/footer.ts,Footer,Both,SVG or small PNG,Whole image
+public/images/pages/register.webp,IMAGES.pages.register,Banner,Register (/register),AuthPanel,src/features/auth/pages/RegisterPage.tsx,Top of the card,Both,1264x313,Whole image

@@ -1,7 +1,13 @@
+import type { CurrencyCode } from '@/constants/wallet';
+
 export interface User {
   id: string;
   email: string;
   name: string;
+  username?: string;
+  phone?: string;
+  currency?: CurrencyCode;
+  details?: ProfileDetails;
   firstName?: string;
   lastName?: string;
   role: UserRole;
@@ -9,6 +15,17 @@ export interface User {
   createdAt: string;
   updatedAt: string;
   isActive: boolean;
+}
+
+/** What the player fills in on the profile page. */
+export interface ProfileDetails {
+  /** YYYY-MM-DD */
+  birthDate?: string;
+  house?: string;
+  town?: string;
+  thana?: string;
+  zila?: string;
+  postCode?: string;
 }
 
 export enum UserRole {
@@ -31,15 +48,18 @@ export interface AuthState {
 }
 
 export interface LoginCredentials {
-  email: string;
+  username: string;
   password: string;
 }
 
 export interface RegisterData {
-  email: string;
+  username: string;
   password: string;
-  name: string;
   confirmPassword: string;
+  currency: CurrencyCode;
+  /** With the country code, such as +8801700000000 */
+  phone: string;
+  referralCode?: string;
 }
 
 export interface ApiResponse<T = unknown> {

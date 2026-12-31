@@ -3,21 +3,20 @@
   "nav": {
     "label": "Main",
     "home": "Home",
-    "matches": "Matches",
+    "matches": "Sportsbook",
     "games": "Games",
     "login": "Log in",
     "register": "Register",
     "logout": "Log out",
-    "hello": "Hi, {{name}}",
     "language": "Language",
     "toDark": "Use dark theme",
     "toLight": "Use light theme",
     "quick": "Quick menu",
-    "promotions": "Promotions",
-    "pass": "Cricket Pass",
-    "referral": "Refer a friend",
+    "promotions": "Promotion",
+    "pass": "Betting Pass",
+    "referral": "Referral",
     "vip": "VIP",
-    "affiliate": "Affiliate",
+    "affiliate": "Agent Affiliate",
     "rewards": "Rewards",
     "lottery": "Lottery",
     "account": "Account",
@@ -25,13 +24,17 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "hot": "Hot",
-    "slots": "Slots",
+    "slots": "Slot Games",
     "live": "Live Casino",
     "crash": "Crash",
     "cricket": "Cricket",
     "table": "Table Games",
     "fast": "Fast",
-    "fishing": "Fishing"
+    "fishing": "Fishing",
+    "preview": "After-login view",
+    "inbox": "Inbox, {{n}} unread",
+    "showBalance": "Show balance",
+    "hideBalance": "Hide balance"
   },
   "board": {
     "title": "Call the next ball",
@@ -134,31 +137,48 @@
     }
   },
   "auth": {
-    "loginTitle": "Log in",
-    "registerTitle": "Register",
-    "registerIntro": "You start with 100 free coins. No payment details needed.",
-    "email": "Email",
+    "loginTitle": "Login",
+    "registerTitle": "Create Account",
+    "registerIntro": "Let's get you registered on the No.1 Cricket Exchange & Betting Platform",
     "password": "Password",
     "passwordHint": "At least 8 characters",
     "show": "Show",
     "hide": "Hide",
-    "adult": "I am 18 or older",
-    "noAccount": "New here?",
+    "adult": "I am 18 or older, and I have read and accept the terms:",
+    "noAccount": "Don't have an account yet?",
     "haveAccount": "Already have an account?",
     "demo": "Demo account: {{user}} / {{password}}",
-    "name": "Name",
-    "nameHint": "2 to 40 characters",
-    "loginIntro": "Welcome!"
+    "loginIntro": "Welcome back!",
+    "registerHere": "Register here",
+    "forgot": "Forgot Password",
+    "loginHelp": "If you have any issue logging in, please contact our customer service.",
+    "usernameHelp": "4 to 15 letters and numbers, without spaces.",
+    "fill": "Fill up here",
+    "fillPassword": "Fill up password here",
+    "confirm": "Confirm Password",
+    "fillConfirm": "Confirm the password",
+    "mobile": "Mobile Number",
+    "code": "Verification Code",
+    "newCode": "Show another code",
+    "referral": "Referral Code",
+    "submit": "Register"
   },
   "errors": {
-    "email": "Enter an email like name@example.com.",
-    "passwordRequired": "Enter your password.",
     "passwordShort": "Use at least 8 characters.",
-    "adult": "You must be 18 or older to register.",
-    "badCredentials": "Email or password is wrong. Check both and try again.",
+    "adult": "You must be 18 or older and accept the terms.",
+    "badCredentials": "Username or password is wrong. Check both and try again.",
     "generic": "We couldn't reach the server. Check your connection and try again.",
     "name": "Use 2 to 40 characters.",
-    "emailTaken": "An account with this email already exists. Log in or use another email."
+    "birthDate": "You must be 18 or older.",
+    "tooLong": "This is too long.",
+    "amount": "Enter an amount from {{min}} to {{max}}.",
+    "passwordMatch": "The passwords don't match.",
+    "phone": "Select a phone number.",
+    "required": "This is a mandatory field",
+    "username": "Use 4 to 15 letters and numbers, without spaces.",
+    "usernameTaken": "This username is taken. Log in or choose another.",
+    "mobile": "Enter a valid mobile number for this currency.",
+    "code": "The code doesn't match. Enter the new one."
   },
   "footer": {
     "about": "Free-to-play games. Coins have no cash value and can't be bought or withdrawn.",
@@ -166,7 +186,12 @@
     "explore": "Explore",
     "help": "Help and information",
     "rights": "© {{year}} Babu88. All rights reserved.",
-    "readMore": "Read more"
+    "readMore": "Read more",
+    "ambassadors": "Brand Ambassadors",
+    "sponsorships": "Sponsorships",
+    "payment": "Payment Method",
+    "follow": "Follow Us",
+    "tagline": "Bangladesh's No.1 - The Biggest and Most Trusted"
   },
   "notFound": {
     "title": "Page not found",
@@ -183,8 +208,7 @@
   "claim": {
     "cta": "Claim {{coins}} coins",
     "done": "Claimed",
-    "added": "{{coins}} coins added.",
-    "login": "Log in to claim"
+    "added": "{{coins}} coins added."
   },
   "levels": {
     "coins": "{{coins}} coins",
@@ -192,49 +216,143 @@
     "bonus": "{{coins}} coin bonus"
   },
   "promotions": {
-    "offers": "Bonus offers",
-    "types": {
-      "all": "All",
-      "new": "New players",
-      "daily": "Daily",
-      "members": "Members"
-    },
     "none": "No promotions here right now. See the other tabs.",
+    "more": "More Details",
+    "claim": "Claim Now",
+    "apply": "Apply Now",
+    "terms": "Terms and conditions",
+    "termsSoon": "The full terms of this offer aren't available yet.",
+    "categories": {
+      "all": "All",
+      "cricket": "Cricket",
+      "fast": "Fast",
+      "sports": "Sports",
+      "live": "Live Casino",
+      "slots": "Slots",
+      "table": "Table Games",
+      "vip": "VIP",
+      "crash": "Crash",
+      "tournament": "Tournament"
+    },
     "daily": {
       "title": "Daily coins",
       "text": "Collect {{coins}} free coins once a day."
-    },
-    "wheel": {
-      "title": "Daily wheel",
-      "text": "One free spin a day, with up to 100 coins to win.",
-      "cta": "Go to the wheel"
-    },
-    "ticket": {
-      "title": "Free lottery ticket",
-      "text": "Get a free four-digit ticket every day.",
-      "cta": "Get a ticket"
-    },
-    "welcome": {
-      "title": "100 coins to start",
-      "text": "Create an account and your first 100 coins are ready.",
-      "cta": "Register"
     },
     "friends": {
       "title": "Play with friends",
       "text": "Share your link and invite your team.",
       "cta": "Get your link"
     },
-    "pass": {
-      "title": "Cricket Pass bonuses",
-      "text": "Each level you reach unlocks more coins.",
-      "cta": "See the levels"
+    "items": {
+      "bigBash": {
+        "title": "Big Bash League 2027 — Bet & Get 100 Free Spins",
+        "text": "Bet the Big Bash, Win Up to 100 Free Spins"
+      },
+      "spins88": {
+        "title": "Countdown to 2027 - 88 Free Spin Offer",
+        "text": "Bigger deposit, bigger spins. Super Ace 1000 into the new year."
+      },
+      "luckyDraw": {
+        "title": "Countdown to 2027 - New Year Mega Lucky Draw",
+        "text": "50 prizes up for grabs. The Grand Prize - iPhone Duo!"
+      },
+      "referralBoost": {
+        "title": "Countdown to 2027 - Referral Boost",
+        "text": "Extra total 80 free spins for you and every friend you refer!"
+      },
+      "usdt": {
+        "title": "Deposit with USDT - 5% Auto Bonus",
+        "text": "Play with USDT, get 5% extra on every deposit"
+      },
+      "lottery": {
+        "title": "Free 4D Lottery | Win ৳10,000 Daily",
+        "text": "Free 4D Lottery | Win ৳10,000 Daily"
+      },
+      "vipDeposit": {
+        "title": "Instant 5.00% Deposit Bonus",
+        "text": "BABU88 VIPs now enjoy up to 5% extra bonus on every deposit!"
+      },
+      "slotsCashback": {
+        "title": "18.88% Slots Weekly Cashback",
+        "text": "Up to 18.88% of your Slots losses back, every Monday."
+      },
+      "fishingCashback": {
+        "title": "8.88% Fishing Games Weekly Cashback",
+        "text": "Up to 8.88% of your Fishing Games losses back, every Monday."
+      },
+      "liveCashback": {
+        "title": "8.88% Live Casino Weekly Cashback",
+        "text": "Up to 8.88% of your Live Casino losses back, every Monday."
+      },
+      "crashCashback": {
+        "title": "12.88% Crash & Fast Games Weekly Cashback",
+        "text": "Up to 12.88% of your Crash & Fast Games losses back, every Monday."
+      },
+      "crashFirst": {
+        "title": "50% Crash & Fast Games First Deposit Bonus",
+        "text": "50% extra on your first Crash & Fast Games deposit, up to ৳10,000."
+      },
+      "liveFirst": {
+        "title": "50% Live Casino First Deposit Bonus",
+        "text": "50% bonus up to ৳10,000 on your first Live Casino deposit."
+      },
+      "sportsFirst": {
+        "title": "100% Sports First Deposit Bonus",
+        "text": "100% bonus on your first Sports deposit, up to ৳10,000."
+      },
+      "unlimited": {
+        "title": "Unlimited 5% Deposit Bonus",
+        "text": "5% on every deposit, up to ৳500. Slots, Live Casino, Crash and Fishing."
+      },
+      "weekly": {
+        "title": "20% Weekly Reload Bonus",
+        "text": "20% extra up to ৳5,000 every week. Slots, Live Casino, Crash & Fishing."
+      },
+      "jiliSpins": {
+        "title": "Deposit & Claim JILI Free Spins",
+        "text": "Get up to 300 JILI Free Spins just by depositing!"
+      },
+      "jiliJackpot": {
+        "title": "JILI Jackpot Moments – Share & Spin!",
+        "text": "Hit a JILI Jackpot? Screenshot and send it to us to claim up to 150 Free Spins!"
+      },
+      "vip": {
+        "title": "BABU88 NO.1 VIP Premium Membership",
+        "text": "Elevate Your Game - Become a VIP and Enjoy Exclusive Benefits!"
+      },
+      "refer": {
+        "title": "BABU88 Refer and Earn Forever",
+        "text": "Invite and earn! Every time your friends make a deposit, you'll earn ৳500 and additional commission!"
+      },
+      "store": {
+        "title": "BABU88 Reward Store is here!",
+        "text": "Shop with reward coins now and exchange for a brand new iPhone, free credits and many more!"
+      },
+      "pass": {
+        "title": "BABU88 Betting Pass",
+        "text": "Deposit to level up — claim free cash, and win gold, an iPhone, a Yamaha R15M."
+      },
+      "birthday": {
+        "title": "BABU88 Birthday Bonus",
+        "text": "Celebrate your birthday with BABU88! Enjoy a fantastic birthday bonus of up to ৳4,888 during your Birthday Month!"
+      },
+      "affiliate": {
+        "title": "BABU88 Agent Affiliate Program",
+        "text": "Be an agent with the No.1 betting platform and start earning today!"
+      }
     }
   },
   "pass": {
-    "intro": "Earn coins to climb ten levels. Each level has a bonus you can claim once.",
+    "intro": "Reach new heights and embark on a thrilling journey with the Babu88 Betting Pass! Every bet you place propels you forward on your voyage, unlocking exclusive rewards and cash prizes along the way. Whether you're a seasoned bettor or a newcomer to the scene, the Babu88 Betting Pass offers something for everyone, rewarding your dedication for every deposit you make!",
     "level": "Level {{n}}",
     "levels": "Levels",
-    "progress": "Coins earned towards the next level"
+    "progress": "Coins earned towards the next level",
+    "heroTitle": "BABU88 Betting Pass",
+    "heroLead": "Get free cash and exclusive rewards every level",
+    "yours": "Your Betting Pass Progress",
+    "depositHint": "Deposit now to level up your betting pass and claim the next level prize!",
+    "deposit": "Deposit Now",
+    "loginHint": "Log in to see your level."
   },
   "vip": {
     "title": "VIP membership",
@@ -267,15 +385,33 @@
   },
   "referral": {
     "intro": "Share your link and bring your friends into the game.",
-    "code": "Your referral code",
-    "copy": "Copy link",
-    "copied": "Link copied.",
-    "copyFailed": "Couldn't copy. Select the link above and copy it.",
-    "joined": "Friends joined: {{n}}",
+    "code": "Your Referral Code",
     "how": "How it works",
     "share": "Log in and copy your personal link.",
     "join": "Send it to friends aged 18 or over.",
-    "reward": "They register and start with 100 free coins."
+    "reward": "They register and start with 100 free coins.",
+    "bannerTop": "Every friend you refer, you will get free",
+    "bannerEnd": "Your friends will receive a free {{amount}} too!",
+    "tabs": {
+      "mine": "My Referrals",
+      "report": "Referral Report",
+      "redeem": "Redeem History",
+      "downline": "Downline Report"
+    },
+    "link": "Referral Link",
+    "lifetime": "Lifetime Referral Commission",
+    "lifetimeText": "You also get to earn an additional lifetime deposit commission of up to {{rate}} from your friends every time they make a deposit.",
+    "total": "Total",
+    "tier": "Tier {{n}} ({{rate}})",
+    "invite": "Invite Friends",
+    "bonus": "Referral Bonus",
+    "freeBonus": "Referral Free Bonus",
+    "depositRequired": "Deposit Required",
+    "turnoverRequired": "Turnover Required",
+    "status": "Your Referral Status",
+    "invited": "Friends Invited",
+    "completed": "Completed Invitation",
+    "note": "Members can apply for their free {{amount}} if there is a completed invitation. The bonus will be automatically credited to the Referral Wallet upon successful verification."
   },
   "affiliate": {
     "intro": "Do you run a cricket page, club or website? Work with us.",
@@ -327,57 +463,147 @@
     "used": "You've used today's spin. Come back tomorrow."
   },
   "lottery": {
-    "title": "Free 4-digit lottery",
-    "intro": "One free ticket a day. Match the four digits to win coins.",
-    "first": "1st prize",
-    "second": "2nd prize",
-    "third": "3rd prize",
-    "special": "Special prize",
-    "consolation": "Consolation prize",
-    "closes": "Tickets close in",
-    "hours": "Hours",
-    "minutes": "Minutes",
-    "seconds": "Seconds",
-    "yours": "Today's ticket",
-    "none": "You haven't taken today's ticket yet.",
+    "title": "BABU88 FREE 4D LOTTERY",
+    "intro": "Get FREE tickets just by depositing. Join and win daily!",
+    "first": "1st Prize",
+    "second": "2nd Prize",
+    "third": "3rd Prize",
+    "special": "Special",
+    "consolation": "Consolation",
+    "closes": "Draw closes in",
     "login": "Log in or register to get your ticket.",
     "get": "Get free ticket",
-    "results": "Results",
-    "example": "Example numbers. Draws have not started yet."
+    "example": "Example numbers. Draws have not started yet.",
+    "daily": "BABU88 Lottery · Daily Draw",
+    "free": "FREE",
+    "ticketName": "4D LOTTERY TICKET",
+    "upTo": "{{prize}} up to",
+    "active": "Your active tickets",
+    "got": "{{name}} got <b>{{n}}</b> ticket",
+    "earn": "How to earn tickets?",
+    "earnTitle": "Deposit To Get Tickets",
+    "earnText": "Every total deposit of {{amount}} gets you {{n}} tickets automatically",
+    "winnings": "My Winnings",
+    "claim": "Claim",
+    "lifetime": "Lifetime Winnings",
+    "activeCount": "Active Tickets",
+    "lastWinning": "Last Draw Winning Tickets",
+    "mine": "My Tickets",
+    "tabs": {
+      "active": "Active",
+      "past": "Past"
+    },
+    "emptyTitle": "Deposit to earn tickets",
+    "emptyText": "Start depositing now for tickets",
+    "noPast": "No past tickets.",
+    "last": "Last Draw Results",
+    "draw": "Draw {{date}} | #{{no}}",
+    "matched": "You matched {{n}} numbers this draw",
+    "match": "{{n}} Match",
+    "past": "Past Results",
+    "chooseDraw": "Choose a draw",
+    "newer": "Newer draw",
+    "older": "Older draw",
+    "faqTitle": "Lottery Rules & FAQ",
+    "faq": [
+      {
+        "title": "What is BABU88 4D Lottery?",
+        "text": "A free daily draw. Each ticket has a four-digit number from 0000 to 9999, and 23 winning numbers are drawn."
+      },
+      {
+        "title": "How do I enter the lottery?",
+        "text": "Log in and earn a ticket. Every active ticket is entered in the next draw automatically."
+      },
+      {
+        "title": "What does a lottery ticket look like?",
+        "text": "It is a four-digit number, such as 0715. You can see yours under My Tickets."
+      },
+      {
+        "title": "What are iBox tickets?",
+        "text": "An iBox ticket wins if its four digits match a winning number in any order."
+      },
+      {
+        "title": "How does iBox affect my winnings?",
+        "text": "An iBox ticket has more ways to win, so each prize is smaller than for an exact match."
+      },
+      {
+        "title": "What is the prize structure?",
+        "text": "There is one 1st, one 2nd and one 3rd prize, ten Special prizes and ten Consolation prizes. The amounts are at the top of this page."
+      },
+      {
+        "title": "When is the lottery draw?",
+        "text": "Once a day. The timer at the top shows when the current draw closes."
+      },
+      {
+        "title": "How do I receive my winnings?",
+        "text": "Winnings appear under My Winnings. Press Claim to collect them."
+      },
+      {
+        "title": "How can I get more tickets?",
+        "text": "Each time your total deposits reach the amount shown under How to earn tickets, you get more tickets."
+      },
+      {
+        "title": "Terms and Conditions",
+        "text": "These rules are a draft and will be replaced before launch. Players must be 18 or older."
+      }
+    ]
   },
   "account": {
-    "profile": "My profile",
-    "history": "Coin history",
+    "profile": "My Profile",
+    "history": "History",
     "inbox": "Inbox",
     "voucher": "Voucher",
     "toRewards": "Go to rewards",
     "save": "Save changes",
     "saved": "Changes saved.",
     "items": "Your items",
-    "noItems": "Items you get from Rewards appear here."
+    "deposit": "Deposit",
+    "withdrawal": "Withdrawal",
+    "bank": "Bank Details",
+    "password": "Password",
+    "wheel": "Wheel Of Fortune",
+    "hello": "Welcome back!",
+    "depositDone": "Deposit: Completed",
+    "turnover": "Turnover",
+    "rewardCoins": "Reward Coins",
+    "referralWallet": "Referral Wallet",
+    "redeem": "Redeem",
+    "nothingToRedeem": "Your referral wallet is empty.",
+    "referralText": "Earn extra cash with our exclusive referral program by inviting your friends to sign up using your referral code",
+    "share": "Share your referral link",
+    "noBank": "No bank or e-wallet accounts added yet."
   },
   "history": {
-    "filter": {
-      "all": "All",
-      "added": "Added",
-      "spent": "Spent"
-    },
-    "none": "Nothing here yet.",
     "welcome": "Welcome coins",
     "nextBall": "Call the next ball",
     "daily": "Daily coins",
     "wheel": "Daily wheel",
-    "pass": "Cricket Pass bonus",
+    "pass": "Betting Pass bonus",
     "vip": "VIP bonus",
     "reward": "Reward item",
-    "voucher": "Voucher"
+    "voucher": "Voucher",
+    "type": "History Type",
+    "types": {
+      "deposit": "Deposit History",
+      "withdrawal": "Withdrawal History",
+      "transfer": "Transfer History",
+      "bonus": "Bonus History",
+      "turnover": "Turnover History",
+      "bet": "Bet History",
+      "redeem": "Redeem History",
+      "freeSpin": "Free Spin History"
+    }
   },
   "voucher": {
     "code": "Voucher code",
     "demo": "Demo code: {{code}}",
-    "use": "Use voucher",
+    "use": "Apply",
     "wrong": "This code isn't valid. Check the spelling and try again.",
-    "used": "You've already used this voucher."
+    "used": "You've already used this voucher.",
+    "title": "Claim Voucher",
+    "have": "Have A Voucher Code?",
+    "details": "Voucher Details",
+    "noneUsed": "You haven't used any vouchers yet."
   },
   "inbox": {
     "welcome": {
@@ -389,9 +615,19 @@
       "text": "Open Rewards and spin the daily wheel."
     },
     "pass": {
-      "title": "Claim your first Cricket Pass bonus",
-      "text": "You start at level 1, so your first bonus is waiting on the Cricket Pass page."
-    }
+      "title": "Claim your first Betting Pass bonus",
+      "text": "You start at level 1, so your first bonus is waiting on the Betting Pass page."
+    },
+    "heading": "Inbox Messages",
+    "tabs": {
+      "inbox": "Inbox",
+      "notification": "Notification"
+    },
+    "all": "Select/Unselect All",
+    "select": "Select: {{title}}",
+    "read": "Mark as read",
+    "delete": "Delete",
+    "empty": "No messages."
   },
   "info": {
     "faq": {
@@ -407,7 +643,7 @@
         },
         {
           "title": "How do I get more coins?",
-          "text": "Collect daily coins, spin the wheel, call the next ball correctly, or claim Cricket Pass bonuses."
+          "text": "Collect daily coins, spin the wheel, call the next ball correctly, or claim Betting Pass bonuses."
         },
         {
           "title": "I forgot my password. What now?",
@@ -497,5 +733,140 @@
     "table": "Cards and dice at your own pace",
     "fast": "Quick rounds, quick results",
     "fishing": "Cast your line and land the big one"
+  },
+  "common": {
+    "notReady": "This isn't available yet.",
+    "noData": "No data available",
+    "searchDate": "Search date",
+    "from": "From date",
+    "to": "To date",
+    "search": "Search",
+    "clear": "Clear dates",
+    "help": "Help: {{label}}",
+    "copy": "Copy: {{label}}",
+    "copied": "Copied.",
+    "copyFailed": "Couldn't copy. Select the text and copy it.",
+    "cancel": "Cancel",
+    "edit": "Edit: {{label}}"
+  },
+  "profile": {
+    "username": "Username",
+    "birthDate": "Date of birth",
+    "fullName": "Full Name",
+    "currency": "Currency",
+    "address": "Address Details",
+    "house": "House / Road",
+    "town": "Town",
+    "thana": "Thana / Upazila",
+    "zila": "Zila",
+    "postCode": "Post code",
+    "contact": "Contact Details",
+    "email": "Email Address",
+    "phone": "Primary Number",
+    "noPhone": "Not added",
+    "verify": "Verify OTP",
+    "secondary": "Add secondary number",
+    "privacy": "To protect your privacy, please contact our customer service to change your profile details."
+  },
+  "payment": {
+    "nagad": "Nagad",
+    "nagadSend": "Nagad Send Money",
+    "nagadPayment": "Nagad Payment",
+    "bkash": "bKash",
+    "bkashSend": "bKash Send Money",
+    "bkashPayment": "bKash Payment",
+    "upay": "Upay",
+    "usdt": "USDT"
+  },
+  "deposit": {
+    "options": "Deposit Options",
+    "channel": "Deposit Channel",
+    "amount": "Deposit Amount",
+    "quick": "Quick amounts",
+    "range": "Minimum {{min}}, maximum {{max}}.",
+    "promotion": "Promotion",
+    "noBonus": "No Bonus Selected",
+    "submit": "Deposit",
+    "notReady": "Deposits aren't available yet. No money was taken."
+  },
+  "withdrawal": {
+    "options": "Withdrawal Options",
+    "unverified": "Your phone number is not verified. Please verify it before withdrawal.",
+    "verify": "Verify",
+    "phone": "Phone Number",
+    "choosePhone": "Select a number",
+    "amount": "Withdrawable Amount",
+    "placeholder": "Min {{min}} - Max {{max}}",
+    "balance": "Your balance is {{balance}}.",
+    "submit": "Withdrawal",
+    "notReady": "Withdrawals aren't available yet. Nothing was changed."
+  },
+  "notice": {
+    "title": "Important Notice",
+    "items": [
+      {
+        "title": "Use Official Deposit & Withdrawal Channels Only",
+        "text": "Kindly deposit or withdraw funds through the designated channels available on our website. Avoid using any unofficial or third-party platforms."
+      },
+      {
+        "title": "Live Chat Support for Pending Transactions",
+        "text": "If your transaction remains pending for more than 15 minutes, please reach out to our 24/7 live chat support. Our team is ready to assist you and provide updates on your transaction status."
+      },
+      {
+        "title": "Caution Regarding Cash-Outs",
+        "text": "Do not directly cash-out to any previous e-wallet you have used for transfers before. Always follow our specified procedures to ensure the security and accuracy of your transactions."
+      },
+      {
+        "title": "Use Provided E-Wallet Numbers",
+        "text": "When initiating a cash-out, ensure that you only use the e-wallet number provided by our platform. This helps us process your request efficiently and minimizes the risk of errors."
+      }
+    ],
+    "end": "These guidelines are in place to safeguard your financial transactions and protect your account. If you have any questions or concerns, our customer support team is available 24/7 through live chat to assist you."
+  },
+  "columns": {
+    "date": "Date",
+    "depositMethod": "Deposit Method",
+    "channel": "Payment Channel",
+    "depositId": "Deposit ID",
+    "depositAmount": "Deposit Amount",
+    "bonus": "Bonus",
+    "status": "Status",
+    "remarks": "Remarks",
+    "withdrawalMethod": "Withdrawal Method",
+    "withdrawalId": "Withdrawal ID",
+    "amount": "Amount",
+    "from": "From",
+    "to": "To",
+    "coins": "Coins",
+    "promotion": "Promotion",
+    "required": "Turnover Required",
+    "completed": "Completed",
+    "game": "Game",
+    "betId": "Bet ID",
+    "stake": "Stake",
+    "result": "Win / Loss",
+    "item": "Item",
+    "spins": "Free Spins",
+    "winnings": "Winnings",
+    "memberId": "Member ID",
+    "memberCode": "Member code",
+    "registered": "Register Date",
+    "firstDeposit": "First Deposit Date",
+    "lastDeposit": "Last Deposit Date",
+    "level": "Level",
+    "commission": "Commission",
+    "friends": "Friends",
+    "linked": "Linked Time",
+    "totalDeposit": "Total Deposit",
+    "turnover": "Turnover"
+  },
+  "password": {
+    "title": "Change Password",
+    "current": "Current Password",
+    "next": "New Password",
+    "confirm": "Confirm New Password",
+    "placeholder": "Fill up password here",
+    "submit": "Submit",
+    "notReady": "Changing your password isn't available yet. It was not changed."
   }
 }

@@ -4,7 +4,9 @@ import { useAppDispatch, useAppSelector, useCurrentUser } from './redux';
 
 /** Coins, claims and history of the signed-in player. `record` does nothing for visitors. */
 export function usePlayer() {
-  const email = useCurrentUser()?.email;
+  const user = useCurrentUser();
+  // New accounts have no email, so their username names their record
+  const email = user?.email || user?.username;
   const dispatch = useAppDispatch();
   const player = useAppSelector((state) => (email && state.player[email]) || newPlayer);
   const record = useCallback(
