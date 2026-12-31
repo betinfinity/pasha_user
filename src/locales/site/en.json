@@ -5,7 +5,7 @@
     "home": "Home",
     "matches": "Sportsbook",
     "games": "Games",
-    "login": "Log in",
+    "login": "Login",
     "register": "Register",
     "logout": "Log out",
     "language": "Language",
@@ -144,7 +144,6 @@
     "passwordHint": "At least 8 characters",
     "show": "Show",
     "hide": "Hide",
-    "adult": "I am 18 or older, and I have read and accept the terms:",
     "noAccount": "Don't have an account yet?",
     "haveAccount": "Already have an account?",
     "demo": "Demo account: {{user}} / {{password}}",
@@ -161,7 +160,9 @@
     "code": "Verification Code",
     "newCode": "Show another code",
     "referral": "Referral Code",
-    "submit": "Register"
+    "submit": "Register",
+    "terms": "By clicking the Register button, I hereby acknowledge that I am above 18 years old and have read and accepted your <terms>terms & conditions</terms>.",
+    "mobileHint": "Leave out the country code. It follows the currency."
   },
   "errors": {
     "passwordShort": "Use at least 8 characters.",
@@ -647,7 +648,7 @@
         },
         {
           "title": "I forgot my password. What now?",
-          "text": "Contact us from the email address on your account."
+          "text": "Contact us and tell us your username."
         }
       ]
     },
@@ -669,7 +670,7 @@
       "items": [
         {
           "title": "Email",
-          "text": "Write from the address on your account and describe the problem. Never send us your password."
+          "text": "Tell us your username and describe the problem. Never send us your password."
         }
       ]
     },

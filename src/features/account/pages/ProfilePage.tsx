@@ -157,7 +157,7 @@ export function ProfilePage() {
 
       <h2 className={`${heading} mb-4 mt-8`}>{t('profile.contact')}</h2>
       <div className="grid max-w-md gap-5">
-        <Input label={t('profile.email')} type="email" value={user.email} disabled />
+        <Input label={t('profile.email')} type="email" value={user.email ?? ''} disabled />
         <div className="relative">
           <Input
             label={t('profile.phone')}

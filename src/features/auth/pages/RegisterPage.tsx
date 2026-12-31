@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ChevronDown } from 'lucide-react';
 import { useForm } from 'react-hook-form';
-import { useTranslation } from 'react-i18next';
+import { Trans, useTranslation } from 'react-i18next';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { z } from 'zod';
 
@@ -29,7 +29,11 @@ const registerSchema = z
     password: z.string().min(1, 'required').min(8, 'passwordShort'),
     confirmPassword: z.string().min(1, 'required'),
     currency: z.enum(currencies),
-    phone: z.string().trim().min(1, 'required'),
+    // Spaces, dashes and the leading 0 used inside the country are dropped
+    phone: z
+      .string()
+      .transform((value) => value.replace(/[\s-]/g, '').replace(/^0/, ''))
+      .pipe(z.string().min(1, 'required')),
     code: z.string().trim().min(1, 'required'),
     referralCode: z.string().trim().max(20, 'tooLong'),
     adult: z.boolean().refine(Boolean, 'adult'),
@@ -96,7 +100,7 @@ export function RegisterPage() {
       password: data.password,
       confirmPassword: data.confirmPassword,
       currency: data.currency,
-      phone: dial + data.phone.replace(/^0/, ''),
+      phone: dial + data.phone,
       referralCode: data.referralCode || undefined,
     });
     if ('data' in result) dispatch(login(result.data.data));
@@ -159,6 +163,7 @@ export function RegisterPage() {
       <Input
         required
         label={t('auth.mobile')}
+        help={t('auth.mobileHint')}
         placeholder={t('auth.fill')}
         type="tel"
         inputMode="numeric"
@@ -198,7 +203,11 @@ export function RegisterPage() {
       <Checkbox
         label={
           <span className="text-sm">
-            {t('auth.adult')} <Link to="/info/terms">{t('info.terms.title')}</Link>
+            <Trans
+              t={t}
+              i18nKey="auth.terms"
+              components={{ terms: <Link to="/info/terms" target="_blank" /> }}
+            />
           </span>
         }
         {...field('adult')}

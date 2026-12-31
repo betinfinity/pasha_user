@@ -12,7 +12,7 @@ Use only images we made, or have a licence or written permission for. Record the
 
 The Babu88 images (`banners`, `home`, `icons`, the `.webp` files in `games` and `promotions`) were added on 2026-12-28. The project owner said they are on the Babu88 developer team and this is an internal project. No written permission has been seen. Before this goes public, get it in writing (T-19) from Babu88, and check that it covers the players, the ambassador and each game provider's artwork.
 
-Not added: team and ambassador marks for the footer, and payment, GamCare, social and app-download pictures, because this app has none of those relationships or features yet.
+Footer marks (teams, ambassadors, payment, GamCare, social) came from the owner's image folder on 2026-12-31. Use the GamCare mark only with GamCare's permission. App-download pictures are not added: there is no app.
 
 ## Slots by page
 

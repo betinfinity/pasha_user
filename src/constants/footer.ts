@@ -26,5 +26,5 @@ export const paymentMethods = [
 export const socials: { name: string; image: string; url?: string }[] = [
   { name: 'Facebook', image: footer.facebook },
   { name: 'YouTube', image: footer.youtube },
-  { name: 'Telegram', image: footer.telegram },
+  { name: 'Telegram', image: footer.telegram, url: 'https://t.me/BABU88OfficialIndia' },
 ];

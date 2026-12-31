@@ -12,12 +12,12 @@ function ticketNumber(seed: string) {
 
 /** Tickets of the signed-in player. One is free each day until deposits can earn them. */
 export function useTickets() {
-  const { player, record, email, signedIn } = usePlayer();
+  const { player, record, playerId, signedIn } = usePlayer();
   const tickets = player.claimed
     .filter((claim) => claim.startsWith(PREFIX))
     .map((claim) => ({
       date: claim.slice(PREFIX.length),
-      number: ticketNumber(`${email}${claim}`),
+      number: ticketNumber(`${playerId}${claim}`),
     }));
   const active = tickets.filter((ticket) => ticket.date === today());
   return {

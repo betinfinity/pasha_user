@@ -7,7 +7,7 @@ import { useCurrentUser } from './redux';
 export function useReferral() {
   const { t } = useTranslation('site');
   const user = useCurrentUser();
-  // TODO(T-15): use the code from the API, and read ?ref= when registering
+  // TODO(T-15): use the code from the API. The register page fills in ?ref= but nothing checks it yet
   const code = user ? `BB${user.id.padStart(5, '0')}` : '';
   const link = `${window.location.origin}/register?ref=${code}`;
 

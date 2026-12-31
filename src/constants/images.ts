@@ -82,7 +82,7 @@ export const IMAGES = {
   },
   /** Badge on menu links with tag 'hot'. */
   hot: image('icons/hot.png'),
-  /** Round flags in the language dialog. */
+  /** Round flags in the language dialog and the currency list. */
   flags: {
     india: image('flags/india.svg'),
     bangladesh: image('flags/bangladesh.svg'),

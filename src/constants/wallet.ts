@@ -1,9 +1,9 @@
 import { IMAGES } from './images';
 
-/** `phone` checks a mobile number without the country code; a leading 0 is allowed. */
+/** `phone` checks a mobile number without the country code and leading 0. */
 export const CURRENCIES = {
-  BDT: { symbol: '৳', dial: '+880', phone: /^0?1[3-9]\d{8}$/, flag: IMAGES.flags.bangladesh },
-  INR: { symbol: '₹', dial: '+91', phone: /^0?[6-9]\d{9}$/, flag: IMAGES.flags.india },
+  BDT: { symbol: '৳', dial: '+880', phone: /^1[3-9]\d{8}$/, flag: IMAGES.flags.bangladesh },
+  INR: { symbol: '₹', dial: '+91', phone: /^[6-9]\d{9}$/, flag: IMAGES.flags.india },
 };
 export type CurrencyCode = keyof typeof CURRENCIES;
 export const DEFAULT_CURRENCY: CurrencyCode = 'BDT';

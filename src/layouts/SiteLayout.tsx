@@ -32,7 +32,7 @@ export function SiteLayout() {
           <Outlet />
         </Suspense>
       </main>
-      <Footer />
+      <Footer showLinks={pathname !== '/login' && pathname !== '/register'} />
       <FloatingLinks />
       <PreviewSwitch />
       <MobileNav />

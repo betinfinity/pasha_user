@@ -2,9 +2,10 @@ import type { CurrencyCode } from '@/constants/wallet';
 
 export interface User {
   id: string;
-  email: string;
+  username: string;
   name: string;
-  username?: string;
+  /** Accounts made on the register page have a username and phone number instead. */
+  email?: string;
   phone?: string;
   currency?: CurrencyCode;
   details?: ProfileDetails;

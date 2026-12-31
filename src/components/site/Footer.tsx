@@ -46,47 +46,56 @@ const heading = 'mb-4 text-sm text-brand md:text-sm';
 const row = 'border-t border-dotted border-board-soft py-6';
 const grid = 'grid grid-cols-2 gap-x-4 gap-y-4 text-sm font-medium md:grid-cols-3 xl:grid-cols-6';
 
-export function Footer() {
+/** `showLinks` adds the help and page links. Login and register leave them out. */
+export function Footer({ showLinks = true }: { showLinks?: boolean }) {
   const { t } = useTranslation('site');
   return (
     <footer className="mt-auto bg-board text-board-ink">
       <div className="wrap pt-8">
         <People id="ambassadors" title={t('footer.ambassadors')} items={ambassadors} />
         <People id="sponsorships" title={t('footer.sponsorships')} items={sponsorships} />
-        <nav className={row} aria-labelledby="footer-help">
-          <h2 id="footer-help" className={heading}>
-            {t('footer.help')}
-          </h2>
-          <ul className={grid}>
-            {infoLinks.map((topic) => (
-              <li key={topic}>
-                <Link to={`/info/${topic}`} className={link}>
-                  {t(`info.${topic}.title`)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <nav className={row} aria-labelledby="footer-explore">
-          <h2 id="footer-explore" className={heading}>
-            {t('footer.explore')}
-          </h2>
-          <ul className={grid}>
-            {navLinks.slice(1).map(({ key, to }) => {
-              const Icon = icons[key];
-              return (
-                <li key={key}>
-                  <Link to={to} className={`${link} flex items-center gap-2.5`}>
-                    {Icon && (
-                      <Icon className="size-7 shrink-0 text-brand" strokeWidth={1.5} aria-hidden />
-                    )}
-                    {t(`nav.${key}`)}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
+        {showLinks && (
+          <>
+            <nav className={row} aria-labelledby="footer-help">
+              <h2 id="footer-help" className={heading}>
+                {t('footer.help')}
+              </h2>
+              <ul className={grid}>
+                {infoLinks.map((topic) => (
+                  <li key={topic}>
+                    <Link to={`/info/${topic}`} className={link}>
+                      {t(`info.${topic}.title`)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <nav className={row} aria-labelledby="footer-explore">
+              <h2 id="footer-explore" className={heading}>
+                {t('footer.explore')}
+              </h2>
+              <ul className={grid}>
+                {navLinks.slice(1).map(({ key, to }) => {
+                  const Icon = icons[key];
+                  return (
+                    <li key={key}>
+                      <Link to={to} className={`${link} flex items-center gap-2.5`}>
+                        {Icon && (
+                          <Icon
+                            className="size-7 shrink-0 text-brand"
+                            strokeWidth={1.5}
+                            aria-hidden
+                          />
+                        )}
+                        {t(`nav.${key}`)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          </>
+        )}
         <div className={`${row} grid items-start gap-6 md:grid-cols-2`}>
           <div>
             <h2 className={heading}>{t('footer.payment')}</h2>
@@ -135,7 +144,7 @@ export function Footer() {
                 return (
                   <li key={name}>
                     {url ? (
-                      <a href={url} target="_blank" rel="noreferrer">
+                      <a href={url} target="_blank" rel="noopener noreferrer">
                         {icon}
                       </a>
                     ) : (

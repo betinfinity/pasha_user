@@ -17,6 +17,7 @@ const demoUser: User = {
 const mockUsers: User[] = [
   {
     id: '1',
+    username: 'admin',
     name: 'Admin User',
     email: 'admin@example.com',
     role: UserRole.ADMIN,
@@ -43,7 +44,7 @@ const findUser = (name: string) => {
 function generateMockToken(user: User): string {
   const payload = {
     sub: user.id,
-    email: user.email,
+    username: user.username,
     role: user.role,
     exp: Math.floor(Date.now() / 1000) + 60 * 60, // 1 hour
     iat: Math.floor(Date.now() / 1000),
@@ -160,7 +161,6 @@ export const mockAuthService = {
       id: (mockUsers.length + 1).toString(),
       name: userData.username,
       username: userData.username,
-      email: '',
       phone: userData.phone,
       currency: userData.currency,
       role: UserRole.USER,
